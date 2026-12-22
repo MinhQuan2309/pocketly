@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bảng lọc trượt từ dưới lên theo Figma "Filter" (T5 - Thiện) -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -12,7 +11,6 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <!-- Tiêu đề + nút Đặt lại -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -34,7 +32,6 @@
                 android:text="@string/tx_filter_reset" />
         </LinearLayout>
 
-        <!-- Thời gian -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"
@@ -82,7 +79,6 @@
                 android:text="@string/tx_filter_custom" />
         </com.google.android.material.chip.ChipGroup>
 
-        <!-- Khoảng ngày đang chọn, ví dụ "01/12/2026 - 07/12/2026" -->
         <TextView
             android:id="@+id/tvTimeRange"
             style="@style/Text.XSmall.Medium"
@@ -91,7 +87,6 @@
             android:layout_marginTop="4dp"
             android:textColor="@color/primary_300" />
 
-        <!-- Loại giao dịch -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"
@@ -127,7 +122,6 @@
                 android:text="@string/tx_type_income" />
         </com.google.android.material.chip.ChipGroup>
 
-        <!-- Danh mục: chọn được nhiều -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"
@@ -142,7 +136,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
-        <!-- Khoảng số tiền -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"
@@ -190,7 +183,6 @@
             </com.google.android.material.textfield.TextInputLayout>
         </LinearLayout>
 
-        <!-- Sắp xếp -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"

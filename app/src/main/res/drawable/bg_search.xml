@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ô tìm kiếm (Figma: màn Lịch sử) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="@color/grey_0" />
     <corners android:radius="12dp" />

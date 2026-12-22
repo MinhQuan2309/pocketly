@@ -16,9 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Adapter danh sách chi tiết danh mục bên dưới biểu đồ tròn (P2). */
 public class CategoryStatAdapter extends RecyclerView.Adapter<CategoryStatAdapter.ViewHolder> {
-
     public interface Listener {
         void onCategoryClick(StatisticsRepository.CategorySlice slice);
     }

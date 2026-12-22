@@ -22,13 +22,10 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Trang chủ (P1, Phúc phụ trách) theo Figma FinSight "Homepage". */
 public class MainActivity extends AppCompatActivity {
-
     public static final String EXTRA_TRANSACTION_ID = "transaction_id";
     public static final String EXTRA_TYPE = "type";
     public static final String EXTRA_WALLET_ID = "wallet_id";
-    /** Thông báo nhắc nhở (Q8) gửi kèm cờ này để mở luôn màn Thêm giao dịch. */
     public static final String EXTRA_OPEN_ADD_TRANSACTION = "open_add_transaction";
 
     private static final String STATE_HIDE_BALANCE = "state_hide_balance";
@@ -65,20 +62,15 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Chưa đăng nhập (Q5) thì về màn Đăng nhập. Giữ đoạn này ở đầu onCreate,
-        // vì thông báo nhắc nhở và nút Back có thể mở thẳng Trang chủ.
         if (!Session.isLoggedIn(this)) {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
             return;
         }
 
-        // Khoá ứng dụng (Q7): nếu đã bật mã PIN mà chưa mở khoá thì sang màn nhập PIN trước.
-        // Nhập đúng, màn PIN sẽ mở lại Trang chủ. Giữ đoạn này ở đầu onCreate.
         if (PinActivity.needsUnlock(this)) {
             Intent intent = new Intent(this, PinActivity.class);
             intent.putExtra(PinActivity.EXTRA_MODE, PinActivity.MODE_UNLOCK);
-            // Mở khoá xong màn PIN chuyển cờ này lại cho Trang chủ
             intent.putExtra(EXTRA_OPEN_ADD_TRANSACTION, wantsAddTransaction());
             startActivity(intent);
             finish();
@@ -97,8 +89,6 @@ public class MainActivity extends AppCompatActivity {
         setupRecyclerViews();
         setupActions();
 
-        // Mở từ thông báo nhắc nhở (Q8): vào thẳng màn Thêm giao dịch, bấm Back thì về Trang chủ.
-        // savedInstanceState == null để xoay màn hình không mở lại lần nữa.
         if (savedInstanceState == null && wantsAddTransaction()) {
             Intent intent = new Intent(this, TransactionEditActivity.class);
             intent.putExtra(TransactionEditActivity.EXTRA_TRANSACTION_ID, -1);
@@ -113,7 +103,6 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Tạo các giao dịch định kỳ đã đến hạn trước khi tính số liệu (T6, Thiện)
         new RecurringRepository(this).generateDue(CategoryRepository.resolveUserId(this));
         loadHomeData();
     }
@@ -251,7 +240,6 @@ public class MainActivity extends AppCompatActivity {
                 : getString(R.string.app_name));
         tvMonthBadge.setText(HomeRepository.currentMonthLabel());
 
-        // 1. Ví và tổng số dư
         List<HomeRepository.WalletSummary> wallets = repository.getWalletsWithBalance(userId);
         currentTotalBalance = repository.sumWalletBalances(wallets);
         walletAdapter.submitList(wallets);
@@ -259,7 +247,6 @@ public class MainActivity extends AppCompatActivity {
         tvWalletsEmpty.setVisibility(wallets.isEmpty() ? View.VISIBLE : View.GONE);
         renderBalanceVisibility();
 
-        // 2. Tổng thu / chi trong tháng hiện tại
         HomeRepository.MonthlySummary monthly =
                 repository.getMonthlySummary(userId, HomeRepository.currentYearMonth());
         tvMonthIncome.setText(Money.formatSigned(monthly.income));
@@ -267,10 +254,8 @@ public class MainActivity extends AppCompatActivity {
                 ? Money.formatSigned(-monthly.expense)
                 : Money.format(0L));
 
-        // 3. Trạng thái ngân sách & cảnh báo vượt chi tháng hiện tại
         renderHomeBudget(userId, HomeRepository.currentYearMonth());
 
-        // 4. 5 giao dịch gần nhất
         List<HomeRepository.RecentTransaction> recent =
                 repository.getRecentTransactions(userId, RECENT_LIMIT);
         transactionAdapter.submitList(recent);
@@ -391,10 +376,6 @@ public class MainActivity extends AppCompatActivity {
         walletAdapter.setHideBalance(hideBalance);
     }
 
-    /**
-     * Mở Activity của thành viên khác nếu lớp đó đã được gộp vào nhánh dev;
-     * nếu chưa có thì báo nhẹ để app không văng và không lỗi biên dịch.
-     */
     private void openActivityIfExists(String simpleClassName, Bundle extras) {
         try {
             Class<?> target = Class.forName(getPackageName() + "." + simpleClassName);

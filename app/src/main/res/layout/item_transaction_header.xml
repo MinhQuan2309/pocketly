@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dải tiêu đề nhóm ngày "Hôm nay", "Hôm qua"... trong màn Lịch sử (T4 - Thiện) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -19,7 +18,6 @@
         android:layout_weight="1"
         android:textColor="@color/text_brand" />
 
-    <!-- Tổng thu - chi của ngày đó -->
     <TextView
         android:id="@+id/tvDayTotal"
         style="@style/Text.XSmall.Medium"

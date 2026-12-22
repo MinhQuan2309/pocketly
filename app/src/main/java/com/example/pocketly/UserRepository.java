@@ -9,13 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
-/**
- * Đọc/ghi bảng users (Q5, Quân phụ trách): đăng ký, đăng nhập.
- * Mật khẩu không lưu nguyên văn mà lưu dạng băm SHA-256.
- */
 public class UserRepository {
-
-    /** Thông tin tài khoản trả về sau khi đăng nhập / đăng ký thành công. */
     public static class User {
         public int id;
         public String username;
@@ -36,7 +30,6 @@ public class UserRepository {
         this.db = DatabaseHelper.open(context);
     }
 
-    /** Email đã có người dùng chưa (so sánh không phân biệt hoa thường). */
     public boolean isEmailTaken(String email) {
         Cursor c = db.rawQuery("SELECT id FROM users WHERE email = ? LIMIT 1",
                 new String[]{normalizeEmail(email)});
@@ -45,10 +38,6 @@ public class UserRepository {
         return taken;
     }
 
-    /**
-     * Tạo tài khoản mới và tạo sẵn ví Tiền mặt + danh mục mẫu cho tài khoản đó.
-     * Trả về null nếu email đã tồn tại.
-     */
     public User register(String username, String email, String password) {
         String cleanEmail = normalizeEmail(email);
         if (isEmailTaken(cleanEmail)) {
@@ -68,7 +57,6 @@ public class UserRepository {
         return new User((int) id, username.trim(), cleanEmail);
     }
 
-    /** Trả về tài khoản nếu email và mật khẩu đúng, ngược lại trả về null. */
     public User login(String email, String password) {
         Cursor c = db.rawQuery(
                 "SELECT id, username, email FROM users WHERE email = ? AND password = ? LIMIT 1",
@@ -81,9 +69,6 @@ public class UserRepository {
         return user;
     }
 
-    /**
-     * Đổi mật khẩu (Q6). Trả về false nếu mật khẩu hiện tại không đúng.
-     */
     public boolean changePassword(int userId, String currentPassword, String newPassword) {
         Cursor c = db.rawQuery("SELECT id FROM users WHERE id = ? AND password = ? LIMIT 1",
                 new String[]{String.valueOf(userId), hashPassword(currentPassword)});
@@ -103,7 +88,6 @@ public class UserRepository {
         return email == null ? "" : email.trim().toLowerCase();
     }
 
-    /** Băm mật khẩu bằng SHA-256, kết quả là chuỗi hex 64 ký tự. */
     public static String hashPassword(String password) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -114,7 +98,6 @@ public class UserRepository {
             }
             return hex.toString();
         } catch (NoSuchAlgorithmException e) {
-            // Android luôn có SHA-256, nhánh này không xảy ra
             throw new IllegalStateException(e);
         }
     }

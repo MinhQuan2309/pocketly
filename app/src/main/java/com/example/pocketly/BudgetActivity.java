@@ -22,9 +22,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/** Quản lý ngân sách theo danh mục theo tháng (H4). */
 public class BudgetActivity extends AppCompatActivity {
-
     public static final String EXTRA_BUDGET_ID = "budget_id";
     public static final String EXTRA_MONTH = "month";
 

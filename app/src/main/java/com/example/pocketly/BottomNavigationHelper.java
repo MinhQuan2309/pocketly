@@ -5,16 +5,7 @@ import android.content.Intent;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-/**
- * Thanh điều hướng dưới dùng chung cho 4 màn hình tab.
- *
- * Cách dùng trong onCreate của màn hình tab:
- *     BottomNavigationHelper.setup(this, BottomNavigationHelper.TAB_HISTORY);
- *
- * Trang chủ luôn nằm dưới cùng: từ tab khác bấm Back sẽ quay về Trang chủ.
- */
 public final class BottomNavigationHelper {
-
     public static final int TAB_HOME = 1;
     public static final int TAB_STATISTICS = 2;
     public static final int TAB_HISTORY = 3;
@@ -27,7 +18,6 @@ public final class BottomNavigationHelper {
         BottomNavigationView bottomNav = activity.findViewById(R.id.bottomNav);
         if (bottomNav == null) return;
 
-        // Đánh dấu tab hiện tại TRƯỚC khi gắn listener để không tự mở lại màn hình
         bottomNav.setSelectedItemId(menuIdOf(currentTab));
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -35,7 +25,7 @@ public final class BottomNavigationHelper {
             if (tab == currentTab) return true;
 
             openTab(activity, tab, currentTab);
-            return false; // giữ tab cũ sáng cho tới khi màn hình mới mở xong
+            return false;
         });
     }
 
@@ -49,13 +39,11 @@ public final class BottomNavigationHelper {
             intent = new Intent(activity, ProfileActivity.class);
         } else {
             intent = new Intent(activity, MainActivity.class);
-            // Quay về Trang chủ đang mở sẵn, không tạo thêm bản mới
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         }
         intent.addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
         activity.startActivity(intent);
 
-        // Đóng màn hình tab hiện tại (trừ Trang chủ) để các tab không chồng lên nhau
         if (currentTab != TAB_HOME) {
             activity.finish();
         }

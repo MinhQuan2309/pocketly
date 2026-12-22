@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Thẻ biểu đồ dùng chung cho 3 cấp Ngày / Tháng / Năm kèm chú thích đầy đủ. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -24,7 +23,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp" />
 
-        <!-- Chú thích màu cho Cột dọc / Đường -->
         <LinearLayout
             android:id="@+id/layoutCardLegend"
             android:layout_width="wrap_content"
@@ -80,7 +78,6 @@
             android:textColor="@color/grey_500"
             android:visibility="gone" />
 
-        <!-- Bảng chú thích đầy đủ từng khoản thu/chi của đúng kỳ card này -->
         <LinearLayout
             android:id="@+id/layoutCardCategoryLegend"
             android:layout_width="match_parent"

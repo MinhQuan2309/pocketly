@@ -16,12 +16,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 
-/**
- * Quản lý ảnh đại diện theo từng user: đọc ảnh từ ContentResolver (content:// URI),
- * thu gọn & xoay đúng EXIF rồi lưu trong bộ nhớ riêng của app để không mất quyền truy cập sau khi khởi động lại.
- */
 public final class AvatarHelper {
-
     private static final int MAX_SIZE_PX = 512;
 
     private AvatarHelper() {
@@ -30,7 +25,6 @@ public final class AvatarHelper {
     public static File getAvatarFile(Context context, int userId) {
         File dir = new File(context.getApplicationContext().getFilesDir(), "avatars");
         if (!dir.exists()) {
-            //noinspection ResultOfMethodCallIgnored
             dir.mkdirs();
         }
         return new File(dir, "user_" + userId + ".jpg");
@@ -44,12 +38,10 @@ public final class AvatarHelper {
     public static void clear(Context context, int userId) {
         File file = getAvatarFile(context, userId);
         if (file.exists()) {
-            //noinspection ResultOfMethodCallIgnored
             file.delete();
         }
     }
 
-    /** Đọc ảnh từ content:// URI, resize tối đa 512px, sửa xoay EXIF và lưu file JPEG. */
     public static boolean saveFromUri(Context context, int userId, Uri uri) {
         if (context == null || uri == null || userId <= 0) return false;
         File target = getAvatarFile(context, userId);
@@ -96,13 +88,11 @@ public final class AvatarHelper {
             return false;
         } finally {
             if (temp.exists()) {
-                //noinspection ResultOfMethodCallIgnored
                 temp.delete();
             }
         }
     }
 
-    /** Hiển thị ảnh đại diện cắt tròn vào ImageView; nếu chưa có thì hiện TextView chữ cái đầu. */
     public static void loadInto(Context context, int userId, ImageView ivAvatar, TextView tvFallback) {
         ivAvatar.setClipToOutline(true);
         ivAvatar.setOutlineProvider(new ViewOutlineProvider() {

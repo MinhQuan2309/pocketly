@@ -25,16 +25,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Truy vấn dữ liệu tháng và xuất báo cáo thu chi ra PDF (Android PdfDocument) và CSV/Excel (UTF-8 BOM),
- * kèm tạo Intent mở file / chia sẻ qua FileProvider (P6, Phúc phụ trách).
- */
 public final class ReportExporter {
-
     public static final String MIME_PDF = "application/pdf";
     public static final String MIME_CSV = "text/csv";
 
-    private static final int PAGE_WIDTH = 595;   // A4 portrait (pt)
+    private static final int PAGE_WIDTH = 595;
     private static final int PAGE_HEIGHT = 842;
     private static final int MARGIN = 36;
     private static final int CONTENT_RIGHT = PAGE_WIDTH - MARGIN;
@@ -105,7 +100,6 @@ public final class ReportExporter {
         }
     }
 
-    /** Nạp đầy đủ dữ liệu thu/chi, cơ cấu danh mục và danh sách giao dịch của một tháng. */
     public static MonthlyReport loadMonthlyReport(Context context, int userId, int year, int month1To12) {
         String ym = String.format(Locale.US, "%04d-%02d", year, month1To12);
         SQLiteDatabase db = DatabaseHelper.open(context);
@@ -165,7 +159,6 @@ public final class ReportExporter {
                 totalIncome, totalExpense, categories, transactions);
     }
 
-    /** Xuất báo cáo tháng ra file PDF (hỗ trợ nhiều trang, hiển thị đầy đủ tiếng Việt). */
     public static File exportPdf(Context context, MonthlyReport report) throws IOException {
         File dir = ensureReportsDir(context);
         String fileName = String.format(Locale.US, "Pocketly_BaoCao_%04d_%02d.pdf",
@@ -236,7 +229,6 @@ public final class ReportExporter {
         PdfDocument.Page page = startPage(document, pageNumber);
         Canvas canvas = page.getCanvas();
 
-        // Header banner
         canvas.drawRect(0, 0, PAGE_WIDTH, 76, bannerPaint);
         canvas.drawText("POCKETLY - BÁO CÁO THU CHI " + report.monthDisplay.toUpperCase(Locale.ROOT),
                 MARGIN, 34, titlePaint);
@@ -246,7 +238,6 @@ public final class ReportExporter {
 
         int y = 98;
 
-        // Tóm tắt tháng
         canvas.drawRect(MARGIN, y, CONTENT_RIGHT, y + 66, boxBgPaint);
         int colW = (CONTENT_RIGHT - MARGIN) / 3;
         canvas.drawText("TỔNG THU NHẬP", MARGIN + 12, y + 22, mutedPaint);
@@ -269,7 +260,6 @@ public final class ReportExporter {
 
         y += 90;
 
-        // Mục 1: Chi tiêu theo danh mục
         canvas.drawText("1. Tổng hợp chi tiêu theo danh mục", MARGIN, y, sectionPaint);
         y += 14;
         if (report.expenseByCategory.isEmpty()) {
@@ -302,7 +292,6 @@ public final class ReportExporter {
             y += 24;
         }
 
-        // Mục 2: Danh sách giao dịch trong tháng
         if (y > PAGE_HEIGHT - 110) {
             drawPageFooter(canvas, pageNumber, mutedPaint);
             document.finishPage(page);
@@ -354,7 +343,6 @@ public final class ReportExporter {
         return outFile;
     }
 
-    /** Xuất báo cáo tháng ra file CSV (UTF-8 kèm BOM để mở tiếng Việt chuẩn trên Excel). */
     public static File exportCsv(Context context, MonthlyReport report) throws IOException {
         File dir = ensureReportsDir(context);
         String fileName = String.format(Locale.US, "Pocketly_BaoCao_%04d_%02d.csv",
@@ -363,7 +351,6 @@ public final class ReportExporter {
 
         try (BufferedWriter writer = new BufferedWriter(
                 new OutputStreamWriter(new FileOutputStream(outFile), StandardCharsets.UTF_8))) {
-            // UTF-8 BOM giúp Excel nhận đúng tiếng Việt có dấu
             writer.write('\uFEFF');
 
             writer.write("BÁO CÁO THU CHI POCKETLY," + csvCell(report.monthDisplay) + "\r\n");

@@ -13,9 +13,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Màn Đăng nhập (Q5): kiểm tra email + mật khẩu trong bảng users, đúng thì lưu Session. */
 public class LoginActivity extends AppCompatActivity {
-
     private TextInputLayout layoutEmail;
     private TextInputLayout layoutPassword;
     private TextInputEditText edtEmail;
@@ -72,13 +70,8 @@ public class LoginActivity extends AppCompatActivity {
         openHome(this, user);
     }
 
-    /**
-     * Lưu Session rồi vào Trang chủ, xoá các màn Đăng nhập/Đăng ký khỏi ngăn xếp
-     * để bấm Back ở Trang chủ không quay lại đây. Dùng chung cho màn Đăng ký.
-     */
     static void openHome(Context context, UserRepository.User user) {
         Session.saveLogin(context, user.id, user.username, user.email);
-        // Vừa nhập mật khẩu xong thì không bắt nhập thêm mã PIN
         PinActivity.markUnlocked();
 
         Intent intent = new Intent(context, MainActivity.class);
@@ -86,7 +79,6 @@ public class LoginActivity extends AppCompatActivity {
         context.startActivity(intent);
     }
 
-    /** Người dùng gõ lại vào ô nào thì ẩn lỗi đỏ của ô đó. Dùng chung cho màn Đăng ký. */
     static void clearErrorOnType(TextInputLayout layout, TextInputEditText editText) {
         editText.addTextChangedListener(new TextWatcher() {
             @Override

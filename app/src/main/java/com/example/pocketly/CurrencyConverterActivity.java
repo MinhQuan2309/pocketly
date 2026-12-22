@@ -21,9 +21,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/** Quy đổi ngoại tệ nhanh 2 chiều, có tỷ giá trực tuyến + offline và chuyển sang Thêm giao dịch. */
 public class CurrencyConverterActivity extends AppCompatActivity {
-
     private CurrencyRateStore rateStore;
     private String fromCode = "USD";
     private String toCode = "VND";

@@ -21,12 +21,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Giao dịch định kỳ (T6, Thiện phụ trách): xem, thêm, sửa, xoá lịch.
- * Giao dịch đến hạn được tự tạo bởi RecurringRepository.generateDue(...).
- */
 public class RecurringActivity extends AppCompatActivity {
-
     private static class FixedPreset {
         final int labelRes;
         final String type;
@@ -82,7 +77,6 @@ public class RecurringActivity extends AppCompatActivity {
         tvIncomeTotal = findViewById(R.id.tvRecurringIncomeTotal);
         chipGroupPresets = findViewById(R.id.chipGroupPresets);
 
-        // Danh sách: bấm vào một lịch để sửa
         RecyclerView rv = findViewById(R.id.rvRecurring);
         adapter = new RecurringAdapter(item -> showEditDialog(item, null));
         rv.setLayoutManager(new LinearLayoutManager(this));
@@ -98,7 +92,6 @@ public class RecurringActivity extends AppCompatActivity {
         loadList();
     }
 
-    /** Tạo giao dịch đến hạn (nếu có) rồi tải lại danh sách lịch. */
     private void loadList() {
         int created = repository.generateDue(userId);
         if (created > 0) {
@@ -121,7 +114,6 @@ public class RecurringActivity extends AppCompatActivity {
         renderPresetChips(list);
     }
 
-    /** Tạo hàng chip mẫu khoản cố định có sẵn; khoản đã tạo hiện dấu tích và bấm để sửa nhanh. */
     private void renderPresetChips(List<RecurringRepository.Recurring> existing) {
         chipGroupPresets.removeAllViews();
         int primary = ContextCompat.getColor(this, R.color.primary_300);
@@ -171,7 +163,6 @@ public class RecurringActivity extends AppCompatActivity {
         return categories.isEmpty() ? -1 : categories.get(0).id;
     }
 
-    /** Hộp thoại thêm (item = null, có thể điền sẵn từ preset) hoặc sửa một lịch định kỳ. */
     private void showEditDialog(RecurringRepository.Recurring item, FixedPreset preset) {
         View view = getLayoutInflater().inflate(R.layout.dialog_recurring, null);
         ChipGroup chipGroupType = view.findViewById(R.id.chipGroupType);
@@ -184,7 +175,6 @@ public class RecurringActivity extends AppCompatActivity {
         TextInputEditText edtNote = view.findViewById(R.id.edtNote);
         TextView tvError = view.findViewById(R.id.tvError);
 
-        // Bản ghi đang sửa (thêm mới thì tạo bản trống, hoặc đổ sẵn từ mẫu cố định)
         RecurringRepository.Recurring r = item != null ? item : new RecurringRepository.Recurring();
         r.userId = userId;
 
@@ -204,7 +194,6 @@ public class RecurringActivity extends AppCompatActivity {
             }
         }
 
-        // Mảng 1 phần tử để sửa được bên trong lambda
         final String[] type = {r.type};
         final int[] categoryId = {r.categoryId};
         final int[] walletId = {r.walletId};
@@ -212,7 +201,6 @@ public class RecurringActivity extends AppCompatActivity {
         fillCategoryChips(chipGroupCategory, type[0], categoryId);
         fillWalletChips(chipGroupWallet, walletId);
 
-        // Đổi thu/chi thì danh mục đổi theo
         chipGroupType.setOnCheckedStateChangeListener((group, checkedIds) -> {
             type[0] = checkedIds.contains(R.id.chipIncome)
                     ? Transaction.TYPE_INCOME : Transaction.TYPE_EXPENSE;
@@ -224,21 +212,19 @@ public class RecurringActivity extends AppCompatActivity {
                 .setTitle(item == null ? R.string.recurring_add : R.string.recurring_edit)
                 .setView(view)
                 .setNegativeButton(R.string.action_cancel, null)
-                .setPositiveButton(R.string.tx_save, null); // gắn xử lý sau để không tự đóng khi lỗi
+                .setPositiveButton(R.string.tx_save, null);
         if (item != null) {
             builder.setNeutralButton(R.string.tx_delete, (d, w) -> confirmDelete(item));
         }
         AlertDialog dialog = builder.create();
         dialog.show();
 
-        // Bấm Lưu: kiểm tra dữ liệu, đúng hết mới lưu và đóng hộp thoại
         Button btnSave = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
         btnSave.setOnClickListener(v -> {
             tilAmount.setError(null);
             tilDay.setError(null);
             tvError.setVisibility(View.GONE);
 
-            // Số tiền > 0, chỉ gồm chữ số
             String rawAmount = edtAmount.getText() != null ? edtAmount.getText().toString().trim() : "";
             long amount = TransactionRepository.parseAmount(rawAmount);
             if (rawAmount.isEmpty()) {
@@ -251,7 +237,6 @@ public class RecurringActivity extends AppCompatActivity {
                 return;
             }
 
-            // Ngày trong tháng 1 - 31
             String rawDay = edtDay.getText() != null ? edtDay.getText().toString().trim() : "";
             int day = rawDay.matches("^\\d{1,2}$") ? Integer.parseInt(rawDay) : 0;
             if (day < 1 || day > 31) {
@@ -259,7 +244,6 @@ public class RecurringActivity extends AppCompatActivity {
                 return;
             }
 
-            // Bắt buộc có danh mục và ví
             if (categoryId[0] == -1) {
                 tvError.setText(R.string.tx_error_category);
                 tvError.setVisibility(View.VISIBLE);
@@ -290,7 +274,6 @@ public class RecurringActivity extends AppCompatActivity {
         });
     }
 
-    /** Chip danh mục theo loại thu/chi, chọn sẵn danh mục cũ hoặc danh mục đầu tiên. */
     private void fillCategoryChips(ChipGroup group, String type, int[] selectedId) {
         List<Category> list = new CategoryRepository(this).getByType(userId, type);
         group.setOnCheckedStateChangeListener(null);
@@ -318,7 +301,6 @@ public class RecurringActivity extends AppCompatActivity {
                 selectedId[0] = ids.isEmpty() ? -1 : (int) g.findViewById(ids.get(0)).getTag());
     }
 
-    /** Chip ví, chọn sẵn ví cũ hoặc ví đầu tiên. */
     private void fillWalletChips(ChipGroup group, int[] selectedId) {
         List<Wallet> list = new WalletRepository(this).getAll(userId);
         boolean found = false;
@@ -340,7 +322,6 @@ public class RecurringActivity extends AppCompatActivity {
                 selectedId[0] = ids.isEmpty() ? -1 : (int) g.findViewById(ids.get(0)).getTag());
     }
 
-    /** Hỏi lại trước khi xoá lịch (giao dịch đã tạo trước đó vẫn giữ). */
     private void confirmDelete(RecurringRepository.Recurring item) {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.recurring_delete)

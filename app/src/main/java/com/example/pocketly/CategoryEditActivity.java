@@ -29,9 +29,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Thêm hoặc sửa danh mục thu chi (H2). Nhận category_id qua Intent (-1 là thêm mới). */
 public class CategoryEditActivity extends AppCompatActivity {
-
     private CategoryRepository repository;
     private int userId;
     private int categoryId = -1;

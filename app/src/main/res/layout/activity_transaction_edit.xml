@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn Thêm / Sửa giao dịch và ảnh hoá đơn (T1, T2 - Thiện) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,7 +7,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Thanh tiêu đề: nút quay lại + tên màn hình -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -45,7 +43,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Chọn Khoản chi / Khoản thu -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupType"
                 android:layout_width="match_parent"
@@ -68,7 +65,6 @@
                     android:text="@string/tx_type_income" />
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- Số tiền -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilAmount"
                 android:layout_width="match_parent"
@@ -86,7 +82,6 @@
                     android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Danh mục: tiêu đề + nút Quản lý danh mục -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -126,7 +121,6 @@
                 app:selectionRequired="true"
                 app:singleSelection="true" />
 
-            <!-- Ví -->
             <TextView
                 style="@style/Text.Small.Medium"
                 android:layout_width="wrap_content"
@@ -152,7 +146,6 @@
                 app:selectionRequired="true"
                 app:singleSelection="true" />
 
-            <!-- Ngày: bấm vào mở DatePicker, không gõ tay -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilDate"
                 android:layout_width="match_parent"
@@ -172,7 +165,6 @@
                     android:inputType="none" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Ghi chú -->
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilNote"
                 android:layout_width="match_parent"
@@ -191,7 +183,6 @@
                     android:maxLines="3" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Ảnh hoá đơn (T2) -->
             <TextView
                 style="@style/Text.Small.Medium"
                 android:layout_width="wrap_content"
@@ -228,7 +219,6 @@
                     app:iconTint="@color/primary_300" />
             </LinearLayout>
 
-            <!-- Khung xem trước ảnh, bấm vào để phóng to; nút X để bỏ ảnh -->
             <FrameLayout
                 android:id="@+id/layoutReceipt"
                 android:layout_width="match_parent"
@@ -260,7 +250,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Nút lưu cố định ở dưới -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

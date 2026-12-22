@@ -11,11 +11,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Truy vấn SQLite phục vụ màn hình Thống kê chi tiết (Ngày / Tháng / Năm, so sánh kỳ trước và 3 biểu đồ).
- */
 public class StatisticsRepository {
-
     public static final String TYPE_INCOME = "income";
     public static final String TYPE_EXPENSE = "expense";
 
@@ -163,7 +159,6 @@ public class StatisticsRepository {
         }
     }
 
-    /** Tổng thu và chi của một tháng ("yyyy-MM"). */
     public MonthTotal getMonthTotal(int userId, int year, int month1To12) {
         String ym = formatYearMonth(year, month1To12);
         String shortLabel = formatShortMonth(year, month1To12);
@@ -171,7 +166,6 @@ public class StatisticsRepository {
         return new MonthTotal(ym, shortLabel, pair[0], pair[1]);
     }
 
-    /** Tổng hợp chi tiết theo kỳ Ngày / Tháng / Năm kèm so sánh kỳ trước và khoản chi lớn nhất. */
     public PeriodInsights getPeriodInsights(int userId, int periodMode, int year, int month, int day) {
         String prefix = periodPrefix(periodMode, year, month, day);
         String prevPrefix = previousPeriodPrefix(periodMode, year, month, day);
@@ -230,7 +224,6 @@ public class StatisticsRepository {
         return getCategoryBreakdownForPeriod(userId, PERIOD_MONTH, year, month1To12, 1, type);
     }
 
-    /** Cơ cấu theo từng danh mục trong kỳ Ngày / Tháng / Năm, kèm số lượt giao dịch. */
     public List<CategorySlice> getCategoryBreakdownForPeriod(int userId, int periodMode,
                                                              int year, int month, int day, String type) {
         String prefix = periodPrefix(periodMode, year, month, day);
@@ -281,7 +274,6 @@ public class StatisticsRepository {
         return result;
     }
 
-    /** Lấy danh sách giao dịch thuộc 1 danh mục trong kỳ đang chọn để xem chi tiết khi bấm vào. */
     public List<CategoryTxItem> getTransactionsForCategoryInPeriod(int userId, int periodMode,
                                                                    int year, int month, int day,
                                                                    String type, int categoryId) {
@@ -332,12 +324,6 @@ public class StatisticsRepository {
         return fillGroupedTotals(userId, keys, labels, 7);
     }
 
-    /**
-     * Dữ liệu biểu đồ cột theo kỳ:
-     * - Ngày: 7 ngày gần nhất kết thúc tại ngày đang chọn
-     * - Tháng: 6 tháng gần nhất kết thúc tại tháng đang chọn
-     * - Năm: 12 tháng (T1..T12) của năm đang chọn
-     */
     public List<MonthTotal> getBarSeriesForPeriod(int userId, int periodMode, int year, int month, int day) {
         if (periodMode == PERIOD_DAY) {
             List<String> keys = new ArrayList<>();
@@ -367,7 +353,6 @@ public class StatisticsRepository {
         return getMonthlyComparison(userId, year, month, 6);
     }
 
-    /** Chia 1 tháng thành 4 tuần (1-7, 8-14, 15-21, 22-cuối tháng) cho biểu đồ cột của tháng. */
     public List<MonthTotal> getMonthWeeklyBarSeries(int userId, int year, int month1To12) {
         Calendar cal = calendarOf(year, month1To12, 1);
         int lastDay = cal.getActualMaximum(Calendar.DAY_OF_MONTH);
@@ -401,7 +386,6 @@ public class StatisticsRepository {
         return getBalanceTrendForPeriod(userId, PERIOD_MONTH, year, month1To12, 1);
     }
 
-    /** Xu hướng số dư cộng dồn theo kỳ Ngày (7 ngày gần nhất), Tháng (từng ngày), hoặc Năm (12 tháng). */
     public BalanceTrend getBalanceTrendForPeriod(int userId, int periodMode, int year, int month, int day) {
         SQLiteDatabase db = DatabaseHelper.open(context);
 
@@ -475,7 +459,6 @@ public class StatisticsRepository {
         return new BalanceTrend(openingBalance, running, true, points);
     }
 
-    /** Lấy toàn bộ giao dịch thu/chi của một ngày cụ thể để hiển thị ngay trong lịch. */
     public List<DayTxItem> getTransactionsForDay(int userId, int year, int month1To12, int day) {
         String iso = formatIsoDate(year, month1To12, day);
         SQLiteDatabase db = DatabaseHelper.open(context);
@@ -503,7 +486,6 @@ public class StatisticsRepository {
         return list;
     }
 
-    /** Đánh dấu ngày trong tháng (1..31) có thu/chi để hiển thị chấm trên lịch. */
     public Map<Integer, Integer> getDayActivityFlags(int userId, int year, int month1To12) {
         String ym = formatYearMonth(year, month1To12);
         return queryActivityFlags(userId,
@@ -514,7 +496,6 @@ public class StatisticsRepository {
                 new String[]{String.valueOf(userId), ym});
     }
 
-    /** Đánh dấu tháng trong năm (1..12) có thu/chi. */
     public Map<Integer, Integer> getMonthActivityFlags(int userId, int year) {
         String y = String.format(Locale.US, "%04d", year);
         return queryActivityFlags(userId,
@@ -525,7 +506,6 @@ public class StatisticsRepository {
                 new String[]{String.valueOf(userId), y});
     }
 
-    /** Đánh dấu năm trong khoảng [startYear..endYear] có thu/chi. */
     public Map<Integer, Integer> getYearActivityFlags(int userId, int startYear, int endYear) {
         return queryActivityFlags(userId,
                 "SELECT CAST(substr(date, 1, 4) AS INTEGER) AS k, "

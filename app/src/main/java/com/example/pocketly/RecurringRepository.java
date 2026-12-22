@@ -10,16 +10,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Giao dịch định kỳ: tiền nhà, học phí... (T6, Thiện phụ trách). Dùng bảng recurring của Hải.
- *
- * Cột last_created lưu NGÀY ĐẾN HẠN (yyyy-MM-dd) của kỳ gần nhất đã xử lý.
- * Kỳ tiếp theo luôn nằm ở tháng sau tháng của last_created, nên mỗi tháng chỉ tạo một lần,
- * mở app bao nhiêu lần cũng không bị tạo trùng.
- */
 public class RecurringRepository {
-
-    /** Một dòng của bảng recurring, kèm tên danh mục/ví để hiển thị. */
     public static class Recurring {
         public int id = -1;
         public int userId;
@@ -28,8 +19,8 @@ public class RecurringRepository {
         public long amount;
         public String type = Transaction.TYPE_EXPENSE;
         public String note;
-        public int dayOfMonth = 1;      // 1 - 31; tháng ít ngày hơn thì lấy ngày cuối tháng
-        public String lastCreated;      // yyyy-MM-dd
+        public int dayOfMonth = 1;
+        public String lastCreated;
 
         public String categoryName;
         public String categoryIcon;
@@ -47,7 +38,6 @@ public class RecurringRepository {
         this.context = context.getApplicationContext();
     }
 
-    /** Lấy tất cả lịch định kỳ của người dùng, sắp theo ngày trong tháng. */
     public List<Recurring> getAll(int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         List<Recurring> list = new ArrayList<>();
@@ -80,16 +70,10 @@ public class RecurringRepository {
         return list;
     }
 
-    /**
-     * Thêm lịch mới. Không tạo bù các kỳ trước ngày thêm:
-     * - Ngày đến hạn tháng này chưa qua (hoặc là hôm nay) thì kỳ đầu tiên là tháng này.
-     * - Đã qua thì kỳ đầu tiên là tháng sau.
-     */
     public void insert(Recurring r) {
         Calendar thisMonth = Calendar.getInstance();
         String dueThisMonth = dueDate(thisMonth, r.dayOfMonth);
         if (dueThisMonth.compareTo(today()) >= 0) {
-            // Đánh dấu kỳ tháng trước là "đã xử lý" để kỳ tháng này vẫn được tạo
             Calendar lastMonth = Calendar.getInstance();
             lastMonth.add(Calendar.MONTH, -1);
             r.lastCreated = dueDate(lastMonth, r.dayOfMonth);
@@ -104,7 +88,6 @@ public class RecurringRepository {
                         r.dayOfMonth, r.lastCreated});
     }
 
-    /** Sửa lịch đã có (giữ nguyên last_created để không tạo trùng kỳ đã tạo). */
     public void update(Recurring r) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         db.execSQL("UPDATE recurring SET wallet_id = ?, category_id = ?, amount = ?, type = ?, "
@@ -113,17 +96,11 @@ public class RecurringRepository {
                         r.dayOfMonth, r.id, r.userId});
     }
 
-    /** Xoá lịch. Các giao dịch đã tạo trước đó vẫn giữ nguyên. */
     public void delete(int id, int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         db.execSQL("DELETE FROM recurring WHERE id = ? AND user_id = ?", new Object[]{id, userId});
     }
 
-    /**
-     * Tạo các giao dịch đã đến hạn mà chưa tạo (gọi khi mở Trang chủ / Lịch sử / Định kỳ).
-     * Mở app trễ nhiều tháng thì tạo bù đủ từng tháng, đúng ngày đến hạn của tháng đó.
-     * Trả về số giao dịch vừa tạo.
-     */
     public int generateDue(int userId) {
         if (userId <= 0) return 0;
         String today = today();
@@ -131,19 +108,16 @@ public class RecurringRepository {
         List<Transaction> expenses = new ArrayList<>();
         SQLiteDatabase db = DatabaseHelper.open(context);
 
-        // Gói trong một transaction SQLite: tạo giao dịch và cập nhật last_created cùng lúc
         db.beginTransaction();
         try {
             for (Recurring r : getAll(userId)) {
-                // Tháng của kỳ tiếp theo = tháng sau tháng của last_created
                 Calendar month = monthOf(r.lastCreated);
                 month.add(Calendar.MONTH, 1);
                 String last = r.lastCreated;
 
-                // Giới hạn 120 kỳ (10 năm) để chắc chắn vòng lặp luôn dừng
                 for (int i = 0; i < 120; i++) {
                     String due = dueDate(month, r.dayOfMonth);
-                    if (due.compareTo(today) > 0) break; // chưa đến hạn
+                    if (due.compareTo(today) > 0) break;
 
                     db.execSQL("INSERT INTO transactions (user_id, wallet_id, category_id, amount, "
                                     + "type, date, note, image_path) VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
@@ -151,7 +125,6 @@ public class RecurringRepository {
                     created++;
                     last = due;
 
-                    // Ghi nhớ khoản chi để kiểm tra ngân sách sau khi lưu xong
                     if (!r.isIncome()) {
                         Transaction t = new Transaction();
                         t.userId = userId;
@@ -173,26 +146,22 @@ public class RecurringRepository {
             db.endTransaction();
         }
 
-        // Kiểm tra ngân sách của Hải (H5) cho các khoản chi vừa tạo
         for (Transaction t : expenses) {
             TransactionRepository.checkBudget(context, t);
         }
         return created;
     }
 
-    /** Ngày đến hạn kỳ tiếp theo của một lịch (để hiển thị). */
     public static String nextDueDate(Recurring r) {
         Calendar month = monthOf(r.lastCreated);
         month.add(Calendar.MONTH, 1);
         return dueDate(month, r.dayOfMonth);
     }
 
-    /** Ngày hôm nay dạng yyyy-MM-dd. */
     private static String today() {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Calendar.getInstance().getTime());
     }
 
-    /** Lấy ngày đến hạn trong tháng của cal; tháng thiếu ngày (VD ngày 31 tháng 2) thì lấy ngày cuối tháng. */
     private static String dueDate(Calendar cal, int dayOfMonth) {
         Calendar c = (Calendar) cal.clone();
         c.set(Calendar.DAY_OF_MONTH, 1);
@@ -201,7 +170,6 @@ public class RecurringRepository {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(c.getTime());
     }
 
-    /** Đổi chuỗi yyyy-MM-dd thành Calendar ở ngày 1 của tháng đó (lỗi thì lấy tháng trước). */
     private static Calendar monthOf(String isoDate) {
         Calendar cal = Calendar.getInstance();
         cal.set(Calendar.DAY_OF_MONTH, 1);

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dialog lịch drill-down (Năm -> Tháng -> Ngày) kèm lịch sử thu/chi của ngày đang chọn. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -12,7 +11,6 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <!-- Thanh chuyển tháng / năm trong lịch -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,7 +46,6 @@
                 app:tint="@color/grey_900" />
         </LinearLayout>
 
-        <!-- Hàng thứ trong tuần (chỉ hiện ở chế độ Ngày) -->
         <LinearLayout
             android:id="@+id/layoutWeekdays"
             android:layout_width="match_parent"
@@ -65,7 +62,6 @@
             <TextView style="@style/Text.XSmall" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="CN" />
         </LinearLayout>
 
-        <!-- Lưới ngày / tháng / năm -->
         <LinearLayout
             android:id="@+id/layoutPickerGrid"
             android:layout_width="match_parent"
@@ -73,7 +69,6 @@
             android:layout_marginTop="6dp"
             android:orientation="vertical" />
 
-        <!-- Chú thích chấm thu/chi -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -109,7 +104,6 @@
                 android:text="@string/stat_legend_has_expense" />
         </LinearLayout>
 
-        <!-- Lịch sử thu/chi của ngày vừa bấm -->
         <LinearLayout
             android:id="@+id/layoutDayHistory"
             android:layout_width="match_parent"
@@ -172,7 +166,6 @@
                 android:orientation="vertical" />
         </LinearLayout>
 
-        <!-- Hàng nút hành động -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

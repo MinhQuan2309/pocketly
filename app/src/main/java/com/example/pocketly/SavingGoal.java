@@ -4,15 +4,13 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 
-/** Model mục tiêu tiết kiệm (bảng saving_goals - P5, Phúc phụ trách). */
 public class SavingGoal {
-
     public int id;
     public int userId;
     public String name;
     public long targetAmount;
     public long savedAmount;
-    public String deadline; // yyyy-MM-dd
+    public String deadline;
 
     public SavingGoal(int id, int userId, String name, long targetAmount, long savedAmount, String deadline) {
         this.id = id;
@@ -46,7 +44,6 @@ public class SavingGoal {
         }
     }
 
-    /** Số tháng còn lại đến hạn chót (làm tròn lên, tối thiểu 1 nếu chưa quá hạn; 0 nếu quá hạn). */
     public int getMonthsRemaining() {
         if (deadline == null || deadline.trim().isEmpty()) return 1;
         try {
@@ -58,7 +55,6 @@ public class SavingGoal {
         }
     }
 
-    /** Số tiền cần để dành mỗi tháng để đạt mục tiêu đúng hạn. */
     public long getMonthlyNeeded() {
         if (isCompleted()) return 0L;
         long remaining = getRemainingAmount();

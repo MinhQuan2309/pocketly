@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn Giao dịch định kỳ: danh sách lịch + nút thêm (T6 - Thiện) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,7 +7,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Thanh tiêu đề -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -33,7 +31,6 @@
             android:text="@string/recurring_title" />
     </FrameLayout>
 
-    <!-- Giải thích ngắn cách hoạt động -->
     <TextView
         style="@style/Text.XSmall"
         android:layout_width="match_parent"
@@ -43,7 +40,6 @@
         android:paddingBottom="10dp"
         android:text="@string/recurring_desc" />
 
-    <!-- Tổng thu / chi cố định hằng tháng -->
     <com.google.android.material.card.MaterialCardView
         style="@style/Widget.Pocketly.Card.Outlined"
         android:layout_width="match_parent"
@@ -106,7 +102,6 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- Chọn nhanh các khoản cố định có sẵn -->
     <TextView
         style="@style/Text.XSmall.Medium"
         android:layout_width="wrap_content"

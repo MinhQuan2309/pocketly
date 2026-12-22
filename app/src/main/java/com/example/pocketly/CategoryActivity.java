@@ -18,9 +18,7 @@ import com.google.android.material.chip.ChipGroup;
 
 import java.util.List;
 
-/** Danh sách danh mục thu chi (H2). */
 public class CategoryActivity extends AppCompatActivity {
-
     public static final String EXTRA_CATEGORY_ID = "category_id";
     public static final String EXTRA_TYPE = "type";
 

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Form thêm / sửa lịch định kỳ, hiện trong hộp thoại (T6 - Thiện) -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -13,7 +12,6 @@
         android:paddingTop="8dp"
         android:paddingEnd="24dp">
 
-        <!-- Khoản chi / khoản thu -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupType"
             android:layout_width="match_parent"
@@ -35,7 +33,6 @@
                 android:text="@string/tx_type_income" />
         </com.google.android.material.chip.ChipGroup>
 
-        <!-- Số tiền -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilAmount"
             android:layout_width="match_parent"
@@ -53,7 +50,6 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Ngày trong tháng -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilDay"
             android:layout_width="match_parent"
@@ -70,7 +66,6 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Danh mục -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"
@@ -87,7 +82,6 @@
             app:selectionRequired="true"
             app:singleSelection="true" />
 
-        <!-- Ví -->
         <TextView
             style="@style/Text.Small.Medium"
             android:layout_width="wrap_content"
@@ -104,7 +98,6 @@
             app:selectionRequired="true"
             app:singleSelection="true" />
 
-        <!-- Ghi chú (tên khoản, VD: Tiền nhà) -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/tilNote"
             android:layout_width="match_parent"
@@ -121,7 +114,6 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Báo lỗi chung (thiếu danh mục / ví) -->
         <TextView
             android:id="@+id/tvError"
             style="@style/Text.XSmall"

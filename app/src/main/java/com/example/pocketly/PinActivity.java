@@ -13,20 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-/**
- * Màn nhập mã PIN 4 số (Q7). Một màn hình dùng cho 4 việc, chọn bằng Intent extra "mode":
- *   MODE_UNLOCK  : mở khoá khi vào app
- *   MODE_SETUP   : tạo mã PIN mới (nhập 2 lần) để bật khoá
- *   MODE_CHANGE  : nhập mã cũ, rồi tạo mã mới
- *   MODE_DISABLE : nhập mã hiện tại để tắt khoá
- *
- * Ví dụ mở màn tạo PIN:
- *   Intent intent = new Intent(this, PinActivity.class);
- *   intent.putExtra(PinActivity.EXTRA_MODE, PinActivity.MODE_SETUP);
- *   startActivity(intent);
- */
 public class PinActivity extends AppCompatActivity {
-
     public static final String EXTRA_MODE = "mode";
     public static final String MODE_UNLOCK = "unlock";
     public static final String MODE_SETUP = "setup";
@@ -35,26 +22,20 @@ public class PinActivity extends AppCompatActivity {
 
     private static final int PIN_LENGTH = 4;
 
-    /**
-     * Đã mở khoá trong lần dùng app này chưa.
-     * Biến static nên giữ nguyên khi chuyển màn hình, và trở về false khi app bị tắt hẳn.
-     */
     private static boolean unlocked = false;
 
-    /** Gọi ở màn hình đầu tiên của app: true nghĩa là phải mở màn nhập PIN trước. */
     public static boolean needsUnlock(Context context) {
         return Session.isPinEnabled(context) && !unlocked;
     }
 
-    /** Đăng nhập bằng mật khẩu xong thì coi như đã mở khoá, không hỏi PIN nữa. */
     public static void markUnlocked() {
         unlocked = true;
     }
 
     private String mode;
     private final StringBuilder input = new StringBuilder();
-    private String firstPin = null;        // lần nhập thứ nhất khi tạo PIN
-    private boolean oldPinVerified = false; // đã nhập đúng mã cũ (khi đổi PIN)
+    private String firstPin = null;
+    private boolean oldPinVerified = false;
 
     private TextView tvTitle, tvMessage;
     private LinearLayout layoutDots;
@@ -71,7 +52,6 @@ public class PinActivity extends AppCompatActivity {
         tvMessage = findViewById(R.id.tvPinMessage);
         layoutDots = findViewById(R.id.layoutDots);
 
-        // Gắn sự kiện cho các phím số: đọc chữ số từ android:tag trong layout
         GridLayout grid = findViewById(R.id.gridKeypad);
         for (int i = 0; i < grid.getChildCount(); i++) {
             View key = grid.getChildAt(i);
@@ -87,7 +67,6 @@ public class PinActivity extends AppCompatActivity {
         showStart();
     }
 
-    /** Tiêu đề lúc mới mở màn hình, tuỳ theo mode. */
     private void showStart() {
         if (MODE_SETUP.equals(mode)) {
             showStep(R.string.pin_title_setup, R.string.pin_hint);
@@ -111,7 +90,6 @@ public class PinActivity extends AppCompatActivity {
         tvMessage.setTextColor(ContextCompat.getColor(this, R.color.error_300));
         updateDots(true);
         input.setLength(0);
-        // Để chấm đỏ hiện một lúc rồi mới xoá
         layoutDots.postDelayed(() -> updateDots(false), 600);
     }
 
@@ -121,7 +99,6 @@ public class PinActivity extends AppCompatActivity {
         updateDots(false);
 
         if (input.length() == PIN_LENGTH) {
-            // Chờ một chút để người dùng thấy chấm thứ 4 được tô
             layoutDots.postDelayed(this::checkPin, 150);
         }
     }
@@ -133,7 +110,6 @@ public class PinActivity extends AppCompatActivity {
         }
     }
 
-    /** Tô các chấm theo số chữ số đã nhập; error = true thì tô đỏ cả 4. */
     private void updateDots(boolean error) {
         for (int i = 0; i < layoutDots.getChildCount(); i++) {
             View dot = layoutDots.getChildAt(i);
@@ -147,7 +123,6 @@ public class PinActivity extends AppCompatActivity {
         }
     }
 
-    /** Xử lý khi đã nhập đủ 4 số. */
     private void checkPin() {
         String pin = input.toString();
         String savedPin = Session.getPinCode(this);
@@ -156,7 +131,6 @@ public class PinActivity extends AppCompatActivity {
             if (pin.equals(savedPin)) {
                 unlocked = true;
                 Intent home = new Intent(this, MainActivity.class);
-                // Mở từ thông báo nhắc nhở (Q8) thì Trang chủ mở tiếp màn Thêm giao dịch
                 home.putExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, getIntent()
                         .getBooleanExtra(MainActivity.EXTRA_OPEN_ADD_TRANSACTION, false));
                 startActivity(home);
@@ -175,7 +149,6 @@ public class PinActivity extends AppCompatActivity {
             }
 
         } else if (MODE_CHANGE.equals(mode) && !oldPinVerified) {
-            // Đổi PIN, bước 1: kiểm tra mã cũ
             if (pin.equals(savedPin)) {
                 oldPinVerified = true;
                 showStep(R.string.pin_title_setup, R.string.pin_hint);
@@ -184,7 +157,6 @@ public class PinActivity extends AppCompatActivity {
             }
 
         } else {
-            // Tạo PIN mới (MODE_SETUP, hoặc MODE_CHANGE sau khi đã nhập đúng mã cũ)
             if (firstPin == null) {
                 firstPin = pin;
                 showStep(R.string.pin_title_confirm, R.string.pin_hint_confirm);

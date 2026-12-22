@@ -13,12 +13,7 @@ import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
-/**
- * Cảnh báo vượt ngân sách mốc 80% và 100%, mỗi mốc chỉ báo một lần mỗi tháng (H5).
- * Được TransactionRepository.checkBudget gọi tự động sau khi lưu giao dịch chi.
- */
 public final class BudgetAlert {
-
     private static final String CHANNEL_ID = "budget_alert";
     private static final int NOTIFICATION_BASE_ID = 3000;
 

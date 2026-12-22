@@ -7,9 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Truy vấn bảng saving_goals (P5, Phúc phụ trách). */
 public class SavingGoalRepository {
-
     private final Context context;
 
     public SavingGoalRepository(Context context) {
@@ -68,7 +66,6 @@ public class SavingGoalRepository {
         );
     }
 
-    /** Cộng thêm tiền vào mục tiêu tiết kiệm (saved_amount = saved_amount + amount). */
     public void addDeposit(int goalId, int userId, long amount) {
         if (amount <= 0) return;
         SQLiteDatabase db = DatabaseHelper.open(context);
@@ -86,10 +83,6 @@ public class SavingGoalRepository {
         );
     }
 
-    /**
-     * Phân tích số tiền nguyên không âm; chấp nhận dấu chấm/phẩy phân cách nghìn.
-     * Trả về -1 nếu không hợp lệ (rỗng, có chữ, số âm, tràn số).
-     */
     public static long parseNonNegativeAmount(String raw) {
         if (raw == null) return -1L;
         String cleaned = raw.trim().replace(".", "").replace(",", "").replace(" ", "");

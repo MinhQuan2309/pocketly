@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn Lịch sử giao dịch theo Figma "History": tìm kiếm, lọc nhanh theo ví, nhóm theo ngày (T4, T5 - Thiện).
-     Giữ lại include thanh điều hướng ở cuối. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -9,7 +7,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Tiêu đề + nút mở Giao dịch định kỳ (T6) -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -34,7 +31,6 @@
             app:tint="@color/primary_300" />
     </FrameLayout>
 
-    <!-- Ô tìm kiếm + nút bộ lọc -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -62,7 +58,6 @@
             android:paddingEnd="12dp"
             android:textColorHint="@color/grey_500" />
 
-        <!-- Nút bộ lọc, có số nhỏ ở góc khi đang bật điều kiện lọc -->
         <FrameLayout
             android:layout_width="48dp"
             android:layout_height="48dp"
@@ -92,7 +87,6 @@
         </FrameLayout>
     </LinearLayout>
 
-    <!-- Lọc nhanh theo ví: trượt ngang -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -110,7 +104,6 @@
             app:singleSelection="true" />
     </HorizontalScrollView>
 
-    <!-- Tóm tắt kết quả: số giao dịch, tổng thu, tổng chi -->
     <TextView
         android:id="@+id/tvSummary"
         style="@style/Text.XSmall"
@@ -121,7 +114,6 @@
         android:paddingEnd="16dp"
         android:paddingBottom="8dp" />
 
-    <!-- Danh sách + chữ khi trống + nút thêm -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

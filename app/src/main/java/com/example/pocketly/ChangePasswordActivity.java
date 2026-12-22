@@ -10,9 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Đổi mật khẩu (Q6): nhập mật khẩu hiện tại, mật khẩu mới và nhập lại. */
 public class ChangePasswordActivity extends AppCompatActivity {
-
     private TextInputLayout layoutCurrent;
     private TextInputLayout layoutNew;
     private TextInputLayout layoutConfirm;
@@ -82,7 +80,6 @@ public class ChangePasswordActivity extends AppCompatActivity {
         finish();
     }
 
-    /** Mật khẩu không trim: dấu cách cũng là ký tự của mật khẩu. */
     private static String rawText(TextInputEditText editText) {
         return editText.getText() == null ? "" : editText.getText().toString();
     }

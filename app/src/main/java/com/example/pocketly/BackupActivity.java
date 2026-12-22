@@ -16,9 +16,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-/** Màn hình sao lưu và khôi phục dữ liệu lên Firebase Firestore (H6). */
 public class BackupActivity extends AppCompatActivity {
-
     private BackupHelper backupHelper;
     private int userId;
     private String email;

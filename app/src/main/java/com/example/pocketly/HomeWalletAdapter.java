@@ -14,9 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Adapter danh sách thẻ ví trượt ngang trên Trang chủ (P1). */
 public class HomeWalletAdapter extends RecyclerView.Adapter<HomeWalletAdapter.ViewHolder> {
-
     public interface Listener {
         void onWalletClick(HomeRepository.WalletSummary wallet);
     }

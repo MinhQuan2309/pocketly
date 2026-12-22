@@ -17,12 +17,7 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-
-/**
- * Lưu tỷ giá ngoại tệ theo VND (tự lấy trực tuyến từ open.er-api.com và lưu cache offline dự phòng).
- */
 public final class CurrencyRateStore {
-
     public static class CurrencyInfo {
         public final String code;
         public final String name;
@@ -104,7 +99,6 @@ public final class CurrencyRateStore {
         return CURRENCIES[0];
     }
 
-    /** Tải tỷ giá mới nhất trên luồng nền; thất bại vẫn giữ tỷ giá cache/mặc định. */
     public void fetchLatestAsync(FetchCallback callback) {
         Handler mainHandler = new Handler(Looper.getMainLooper());
         new Thread(() -> {

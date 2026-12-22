@@ -14,10 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Adapter danh sách lịch định kỳ (T6, Thiện phụ trách). */
 public class RecurringAdapter extends RecyclerView.Adapter<RecurringAdapter.ViewHolder> {
-
-    /** Bấm vào một lịch để sửa hoặc xoá. */
     public interface Listener {
         void onClick(RecurringRepository.Recurring item);
     }
@@ -29,7 +26,6 @@ public class RecurringAdapter extends RecyclerView.Adapter<RecurringAdapter.View
         this.listener = listener;
     }
 
-    /** Nạp danh sách mới và vẽ lại. */
     public void submitList(List<RecurringRepository.Recurring> list) {
         items.clear();
         items.addAll(list);
@@ -48,24 +44,20 @@ public class RecurringAdapter extends RecyclerView.Adapter<RecurringAdapter.View
     public void onBindViewHolder(@NonNull ViewHolder h, int position) {
         RecurringRepository.Recurring r = items.get(position);
 
-        // Biểu tượng danh mục
         int color = CategoryRepository.parseColor(r.categoryColor);
         h.ivCategoryIcon.setImageResource(CategoryRepository.getIconResId(r.categoryIcon));
         h.ivCategoryIcon.setImageTintList(ColorStateList.valueOf(color));
         h.ivCategoryIcon.setBackgroundTintList(
                 ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 38)));
 
-        // Tên: ghi chú nếu có, không thì tên danh mục
         boolean hasNote = r.note != null && !r.note.trim().isEmpty();
         h.tvName.setText(hasNote ? r.note : r.categoryName);
 
-        // "Ngày 5 hằng tháng · Tiền mặt" và "Kỳ tới: 05/01/2027"
         h.tvSchedule.setText(h.itemView.getContext().getString(
                 R.string.recurring_schedule_format, r.dayOfMonth, r.walletName));
         h.tvNextDue.setText(h.itemView.getContext().getString(R.string.recurring_next_format,
                 TransactionEditActivity.toDisplayDate(RecurringRepository.nextDueDate(r))));
 
-        // Số tiền: thu xanh, chi đỏ
         h.tvAmount.setText(Money.formatSigned(r.isIncome() ? r.amount : -r.amount));
         h.tvAmount.setTextColor(h.itemView.getContext().getColor(
                 r.isIncome() ? R.color.success_300 : R.color.error_300));
@@ -78,7 +70,6 @@ public class RecurringAdapter extends RecyclerView.Adapter<RecurringAdapter.View
         return items.size();
     }
 
-    /** Giữ các view của một dòng. */
     static class ViewHolder extends RecyclerView.ViewHolder {
         final ImageView ivCategoryIcon;
         final TextView tvName;

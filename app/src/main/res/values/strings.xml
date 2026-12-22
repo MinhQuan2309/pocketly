@@ -1,13 +1,11 @@
 <resources>
     <string name="app_name">Pocketly</string>
 
-    <!-- Thanh điều hướng dưới -->
     <string name="nav_home">Trang chủ</string>
     <string name="nav_statistics">Thống kê</string>
     <string name="nav_history">Lịch sử</string>
     <string name="nav_profile">Cá nhân</string>
 
-    <!-- Tiêu đề màn hình -->
     <string name="title_statistics">Thống kê</string>
     <string name="title_history">Lịch sử giao dịch</string>
     <string name="title_profile">Cá nhân</string>
@@ -16,7 +14,6 @@
     <string name="action_back">Quay lại</string>
     <string name="action_open_settings">Cài đặt</string>
 
-    <!-- Cài đặt (Q6) -->
     <string name="settings_section_security">Bảo mật</string>
     <string name="settings_pin_title">Khoá ứng dụng</string>
     <string name="settings_pin_desc">Nhập mã PIN mỗi khi mở app</string>
@@ -36,7 +33,6 @@
     </string-array>
     <string name="settings_need_notification">Cần cho phép Pocketly gửi thông báo để bật nhắc nhở</string>
 
-    <!-- Màn nhập mã PIN (Q7) -->
     <string name="pin_title_unlock">Nhập mã PIN</string>
     <string name="pin_title_setup">Tạo mã PIN mới</string>
     <string name="pin_title_confirm">Nhập lại mã PIN</string>
@@ -50,12 +46,10 @@
     <string name="pin_disabled">Đã tắt khoá ứng dụng</string>
     <string name="pin_delete">Xoá</string>
 
-    <!-- Thông báo nhắc nhở (Q8) -->
     <string name="reminder_channel_name">Nhắc nhập chi tiêu</string>
     <string name="reminder_title">Hôm nay bạn đã chi tiêu gì?</string>
     <string name="reminder_text">Dành 1 phút ghi lại các khoản chi để Pocketly theo dõi giúp bạn.</string>
 
-    <!-- Quản lý danh mục (H2) -->
     <string name="title_category">Danh mục</string>
     <string name="category_type_expense">Chi tiêu</string>
     <string name="category_type_income">Thu nhập</string>
@@ -76,7 +70,6 @@
     <string name="category_delete_in_use">Danh mục đã có giao dịch, không thể xoá</string>
     <string name="action_cancel">Huỷ</string>
 
-    <!-- Trang chủ (P1) -->
     <string name="home_greeting">Xin chào,</string>
     <string name="home_total_balance">Tổng số dư</string>
     <string name="home_balance_hidden">••••••••</string>
@@ -92,7 +85,6 @@
     <string name="home_recent_empty_desc">Bấm nút + để thêm khoản thu chi đầu tiên.</string>
     <string name="home_add_transaction">Thêm giao dịch</string>
 
-    <!-- Quản lý ví (H3) -->
     <string name="title_wallet">Ví của tôi</string>
     <string name="wallet_total_balance">Tổng số dư</string>
     <string name="wallet_count_format">%1$d ví đang sử dụng</string>
@@ -118,7 +110,6 @@
     <string name="wallet_delete_in_use">Ví đã có giao dịch, không thể xoá</string>
     <string name="wallet_delete_last">Cần giữ lại ít nhất một ví</string>
 
-    <!-- Giao dịch: thêm/sửa, ảnh hoá đơn, chi tiết, lịch sử, bộ lọc (T1-T5, Thiện) -->
     <string name="tx_add_title">Thêm giao dịch</string>
     <string name="tx_edit_title">Sửa giao dịch</string>
     <string name="tx_detail_title">Chi tiết giao dịch</string>
@@ -174,7 +165,6 @@
     <string name="tx_sort_amount_desc">Số tiền cao nhất</string>
     <string name="tx_sort_amount_asc">Số tiền thấp nhất</string>
 
-    <!-- Giao dịch định kỳ (T6, Thiện) -->
     <string name="recurring_title">Giao dịch định kỳ</string>
     <string name="recurring_desc">Đến ngày đã đặt mỗi tháng, Pocketly tự tạo giao dịch khi bạn mở app.</string>
     <string name="recurring_empty">Chưa có giao dịch định kỳ nào</string>
@@ -191,7 +181,6 @@
     <string name="recurring_delete_confirm">Xoá lịch này? Các giao dịch đã tạo trước đó vẫn được giữ.</string>
     <string name="recurring_deleted">Đã xoá lịch định kỳ</string>
 
-    <!-- Màn chờ, Đăng nhập, Đăng ký (Q5) -->
     <string name="splash_slogan">Quản lý thu chi gọn trong túi</string>
     <string name="login_title">Đăng nhập</string>
     <string name="login_subtitle">Chào mừng bạn quay lại Pocketly</string>
@@ -215,7 +204,6 @@
     <string name="auth_error_password_mismatch">Mật khẩu nhập lại không khớp</string>
     <string name="auth_error_wrong_login">Email hoặc mật khẩu không đúng</string>
 
-    <!-- Cá nhân (Q6) -->
     <string name="logout_action">Đăng xuất</string>
     <string name="logout_confirm_title">Đăng xuất?</string>
     <string name="logout_confirm_message">Bạn sẽ cần đăng nhập lại để xem dữ liệu của mình.</string>
@@ -228,7 +216,6 @@
     <string name="change_password_error_wrong">Mật khẩu hiện tại không đúng</string>
     <string name="change_password_error_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
 
-    <!-- Quản lý ngân sách & cảnh báo (H4, H5) -->
     <string name="title_budget">Ngân sách</string>
     <string name="budget_prev_month">Tháng trước</string>
     <string name="budget_next_month">Tháng sau</string>
@@ -260,7 +247,6 @@
     <string name="budget_alert_100_title">Vượt hạn mức ngân sách</string>
     <string name="budget_alert_100_text">Danh mục %1$s đã chi %2$s / %3$s trong %4$s.</string>
 
-    <!-- Sao lưu & khôi phục Firebase (H6) -->
     <string name="title_backup">Sao lưu &amp; Khôi phục</string>
     <string name="backup_account_label">Tài khoản sao lưu</string>
     <string name="backup_cloud_loading">Đang kiểm tra bản sao lưu trên Firebase...</string>
@@ -280,7 +266,6 @@
     <string name="backup_error_not_found">Chưa có bản sao lưu nào cho tài khoản này</string>
     <string name="backup_error_failed">Thao tác thất bại: %1$s</string>
 
-    <!-- Thống kê và biểu đồ (P2-P4) -->
     <string name="stat_prev_month">Tháng trước</string>
     <string name="stat_next_month">Tháng sau</string>
     <string name="stat_income">Thu nhập</string>
@@ -299,7 +284,6 @@
     <string name="stat_no_month_data">Chưa có giao dịch trong tháng này</string>
     <string name="stat_no_bar_data">Chưa có dữ liệu thu chi trong 6 tháng qua</string>
 
-    <!-- Mục tiêu tiết kiệm (P5) -->
     <string name="title_saving_goals">Mục tiêu tiết kiệm</string>
     <string name="saving_total_label">Tổng đã tiết kiệm</string>
     <string name="saving_total_sub_format">Mục tiêu: %1$s · %2$d%%</string>
@@ -332,7 +316,6 @@
     <string name="saving_saved">Đã lưu mục tiêu tiết kiệm</string>
     <string name="saving_deleted">Đã xoá mục tiêu tiết kiệm</string>
 
-    <!-- Xuất báo cáo thu chi (P6) -->
     <string name="title_report">Xuất báo cáo</string>
     <string name="report_preview_title">Tóm tắt tháng</string>
     <string name="report_net_label">Chênh lệch</string>
@@ -352,7 +335,6 @@
     <string name="home_shortcut_report">Xuất báo cáo</string>
     <string name="profile_section_manage">Quản lý tài chính</string>
 
-    <!-- Chuyển tiền giữa các ví (nâng cấp H3) -->
     <string name="title_wallet_transfer">Chuyển tiền giữa ví</string>
     <string name="wallet_transfer_action">Chuyển tiền</string>
     <string name="wallet_transfer_from">Từ ví nguồn</string>
@@ -374,7 +356,6 @@
     <string name="wallet_transfer_delete_confirm">Xoá lượt chuyển %1$s từ %2$s sang %3$s và hoàn lại số dư cho 2 ví?</string>
     <string name="wallet_transfer_deleted">Đã hoàn tác giao dịch chuyển tiền</string>
 
-    <!-- Nâng cấp Thống kê chi tiết -->
     <string name="stat_period_day">Ngày</string>
     <string name="stat_period_month">Tháng</string>
     <string name="stat_period_year">Năm</string>
@@ -382,8 +363,6 @@
     <string name="stat_tx_total_format">%1$d giao dịch</string>
     <string name="stat_close">Đóng</string>
 
-
-    <!-- Lịch chọn kỳ thống kê (Ngày / Tháng / Năm) -->
     <string name="stat_pick_period">Chọn thời gian</string>
     <string name="stat_pick_today">Hôm nay</string>
     <string name="stat_pick_this_month">Tháng này</string>
@@ -397,7 +376,6 @@
     <string name="stat_pick_day_hint">Chạm vào một ngày để xem lịch sử thu chi</string>
     <string name="stat_pick_day_empty">Không có giao dịch trong ngày này</string>
 
-    <!-- Kiểu biểu đồ trong Thống kê -->
     <string name="stat_chart_pie">Tròn</string>
     <string name="stat_chart_bar">Cột dọc</string>
     <string name="stat_chart_hbar">Cột ngang</string>
@@ -407,7 +385,6 @@
     <string name="stat_card_year_title">Thống kê %1$s</string>
     <string name="stat_card_summary_format">Thu %1$s · Chi %2$s</string>
 
-    <!-- Ngân sách Trang chủ & Khoản cố định có sẵn -->
     <string name="home_budget_title">Ngân sách tháng này</string>
     <string name="home_budget_empty">Chưa đặt ngân sách tháng này — chạm để thiết lập và theo dõi vượt chi.</string>
     <string name="home_budget_badge_safe">Trong hạn mức</string>
@@ -429,7 +406,6 @@
     <string name="recurring_preset_service">Dịch vụ / Gym</string>
     <string name="recurring_preset_salary">Lương / Trợ cấp</string>
 
-    <!-- Ngân sách Ngày / Tháng / Năm & Menu dấu + Trang chủ -->
     <string name="budget_section_period_type">Kỳ hạn mức</string>
     <string name="budget_section_period_value">Thời gian áp dụng</string>
     <string name="budget_total_label_day">Tổng ngân sách ngày</string>
@@ -452,7 +428,6 @@
     <string name="stat_top_expense_title">Top chi tiêu</string>
     <string name="stat_top_expense_empty">Chưa có khoản chi nào trong kỳ này</string>
 
-    <!-- Quy đổi ngoại tệ nhanh -->
     <string name="title_currency_converter">Quy đổi ngoại tệ</string>
     <string name="currency_from_label">Từ tiền tệ</string>
     <string name="currency_to_label">Sang tiền tệ</string>
@@ -470,7 +445,6 @@
     <string name="currency_note_format">Quy đổi %1$s %2$s</string>
     <string name="quick_add_currency_desc">Đổi USD, EUR, JPY, KRW… sang VND</string>
 
-    <!-- Đổi ảnh đại diện từ thư viện máy (ContentResolver) -->
     <string name="profile_avatar_change">Đổi ảnh đại diện</string>
     <string name="profile_avatar_pick">Chọn ảnh từ thư viện</string>
     <string name="profile_avatar_remove">Xoá ảnh đại diện</string>

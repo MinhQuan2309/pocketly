@@ -16,9 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Adapter danh sách 5 giao dịch gần nhất trên Trang chủ (P1). */
 public class HomeTransactionAdapter extends RecyclerView.Adapter<HomeTransactionAdapter.ViewHolder> {
-
     public interface Listener {
         void onTransactionClick(HomeRepository.RecentTransaction transaction);
     }

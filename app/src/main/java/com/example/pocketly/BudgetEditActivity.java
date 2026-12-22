@@ -23,9 +23,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/** Đặt hoặc sửa hạn mức ngân sách theo danh mục và tháng (H4). */
 public class BudgetEditActivity extends AppCompatActivity {
-
     private BudgetRepository budgetRepository;
     private int userId;
     private int budgetId = -1;

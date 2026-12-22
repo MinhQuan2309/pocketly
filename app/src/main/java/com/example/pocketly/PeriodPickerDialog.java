@@ -22,12 +22,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-/**
- * Dialog lịch drill-down (Năm -> Tháng -> Ngày):
- * bấm tháng mở lưới ngày của tháng đó, bấm ngày hiện lịch sử thu/chi ngay bên dưới.
- */
 final class PeriodPickerDialog {
-
     interface Callbacks {
         void onPeriodSelected(int targetPeriodMode, int year, int month, int day);
         void onTransactionClicked(int transactionId);
@@ -72,7 +67,6 @@ final class PeriodPickerDialog {
         new PeriodPickerDialog(context, repository, userId, initialMode, year, month, day, false, callbacks).open();
     }
 
-    /** Mở nhanh lưới chọn 12 tháng (dùng khi chọn tháng đối chiếu để so sánh). */
     static void showMonthOnly(Context context, StatisticsRepository repository, int userId,
                               int year, int month, Callbacks callbacks) {
         new PeriodPickerDialog(context, repository, userId,
@@ -122,7 +116,6 @@ final class PeriodPickerDialog {
         root.findViewById(R.id.btnPickerPrev).setOnClickListener(v -> shiftDisplay(-1));
         root.findViewById(R.id.btnPickerNext).setOnClickListener(v -> shiftDisplay(1));
 
-        // Bấm tiêu đề để lùi cấp: Ngày -> Tháng -> Năm.
         tvHeader.setOnClickListener(v -> {
             if (viewMode == StatisticsRepository.PERIOD_DAY) {
                 viewMode = StatisticsRepository.PERIOD_MONTH;
@@ -259,7 +252,6 @@ final class PeriodPickerDialog {
                 boolean isCurrent = (y == todayYear);
                 int flag = flags.containsKey(y) ? flags.get(y) : 0;
                 final int pickedYear = y;
-                // Bấm vào năm mở lưới 12 tháng của năm đó.
                 row.addView(createCell(String.valueOf(y), isSelected, isCurrent, flag, 50, v -> {
                     displayYear = pickedYear;
                     viewMode = StatisticsRepository.PERIOD_MONTH;

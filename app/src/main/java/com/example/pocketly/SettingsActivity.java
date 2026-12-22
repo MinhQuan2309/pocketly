@@ -22,12 +22,9 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.util.Locale;
 
-/** Cài đặt (Q6): chế độ sáng/tối, bật/tắt khoá ứng dụng (Q7) và nhắc nhập chi tiêu (Q8). */
 public class SettingsActivity extends AppCompatActivity {
-
     private static final int REQUEST_NOTIFICATION = 100;
 
-    /** Thứ tự trùng với mảng R.array.theme_modes: Theo hệ thống, Sáng, Tối. */
     private static final int[] THEME_MODES = {
             AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM,
             AppCompatDelegate.MODE_NIGHT_NO,
@@ -52,23 +49,17 @@ public class SettingsActivity extends AppCompatActivity {
 
         btnBack.setOnClickListener(v -> finish());
 
-        // ----- Giao diện -----
         tvThemeMode = findViewById(R.id.tvThemeMode);
         LinearLayout rowTheme = findViewById(R.id.rowTheme);
         rowTheme.setOnClickListener(v -> pickThemeMode());
 
-        // ----- Khoá ứng dụng -----
-        // Dùng setOnClickListener (không dùng setOnCheckedChangeListener) để chỉ chạy khi
-        // người dùng bấm, không chạy khi code tự setChecked trong refresh().
         switchPin.setOnClickListener(v -> {
             boolean wantOn = switchPin.isChecked();
-            // Trả công tắc về như cũ; nó chỉ đổi thật sau khi nhập PIN thành công (xem onResume)
             switchPin.setChecked(!wantOn);
             openPin(wantOn ? PinActivity.MODE_SETUP : PinActivity.MODE_DISABLE);
         });
         rowChangePin.setOnClickListener(v -> openPin(PinActivity.MODE_CHANGE));
 
-        // ----- Nhắc nhở -----
         switchReminder.setOnClickListener(v -> {
             if (switchReminder.isChecked()) {
                 turnOnReminder();
@@ -84,7 +75,6 @@ public class SettingsActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Quay lại từ màn nhập PIN thì cập nhật công tắc theo dữ liệu mới
         refresh();
     }
 
@@ -108,16 +98,13 @@ public class SettingsActivity extends AppCompatActivity {
         return 0;
     }
 
-    /** Hộp thoại chọn Sáng / Tối / Theo hệ thống. Chọn xong app đổi màu ngay. */
     private void pickThemeMode() {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.settings_theme_title)
                 .setSingleChoiceItems(R.array.theme_modes, themeIndex(), (dialog, which) -> {
                     dialog.dismiss();
                     Session.saveThemeMode(this, THEME_MODES[which]);
-                    // Cập nhật chữ ngay: nếu màu không đổi (máy đang tối sẵn) thì màn hình không vẽ lại
                     refresh();
-                    // Các màn đang mở tự vẽ lại theo màu mới
                     AppCompatDelegate.setDefaultNightMode(THEME_MODES[which]);
                 })
                 .show();
@@ -129,10 +116,7 @@ public class SettingsActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
-    // ---------- Nhắc nhở ----------
-
     private void turnOnReminder() {
-        // Android 13 trở lên: hỏi quyền gửi thông báo trước
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !ReminderReceiver.canNotify(this)) {
             switchReminder.setChecked(false);
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_NOTIFICATION);
@@ -169,7 +153,6 @@ public class SettingsActivity extends AppCompatActivity {
             Session.saveReminder(this, enabled, time);
             tvReminderTime.setText(time);
             if (enabled) {
-                // Đang bật thì hẹn lại theo giờ mới
                 ReminderReceiver.schedule(this);
                 Toast.makeText(this, getString(R.string.settings_reminder_on, time), Toast.LENGTH_SHORT).show();
             }

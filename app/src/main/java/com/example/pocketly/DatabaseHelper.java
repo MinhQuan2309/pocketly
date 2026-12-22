@@ -5,11 +5,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-/**
- * Quản lý khởi tạo SQLite database (7 bảng) và dữ liệu mặc định cho user mới (H1).
- */
 public class DatabaseHelper extends SQLiteOpenHelper {
-
     public static final String DB_NAME = "pocketly.db";
     public static final int DB_VERSION = 2;
 
@@ -112,9 +108,6 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + "note TEXT)");
     }
 
-    /**
-     * Gọi ngay sau khi đăng ký tài khoản mới để tạo ví Tiền mặt và danh mục mẫu cho userId.
-     */
     public static void seedDefaultData(Context context, int userId) {
         seedDefaultData(open(context), userId);
     }

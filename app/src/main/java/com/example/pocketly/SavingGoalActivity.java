@@ -23,9 +23,7 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Locale;
 
-/** Quản lý mục tiêu tiết kiệm: tạo/sửa/xoá, nạp thêm tiền, tính mức để dành mỗi tháng (P5). */
 public class SavingGoalActivity extends AppCompatActivity {
-
     private SavingGoalRepository repository;
     private SavingGoalAdapter adapter;
 

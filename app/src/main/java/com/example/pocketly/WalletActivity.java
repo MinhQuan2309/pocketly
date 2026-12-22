@@ -15,9 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.List;
 
-/** Danh sách ví và tổng số dư (H3). */
 public class WalletActivity extends AppCompatActivity {
-
     public static final String EXTRA_WALLET_ID = "wallet_id";
 
     private WalletRepository repository;
@@ -60,7 +58,6 @@ public class WalletActivity extends AppCompatActivity {
         btnTransferWallet.setOnClickListener(v -> openTransfer());
         btnAddWallet.setOnClickListener(v -> openEdit(-1));
 
-        // Khi Trang chủ bấm trực tiếp vào một thẻ ví (truyền wallet_id), mở thẳng màn sửa ví đó
         if (savedInstanceState == null) {
             int targetWalletId = getIntent().getIntExtra(EXTRA_WALLET_ID, -1);
             if (targetWalletId != -1) {

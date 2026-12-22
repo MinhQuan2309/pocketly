@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn Chi tiết giao dịch, có nút Sửa và Xoá (T3 - Thiện) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,7 +7,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Thanh tiêu đề: quay lại, tên màn, nút sửa -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -54,7 +52,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- Biểu tượng danh mục, số tiền lớn, tên danh mục -->
             <ImageView
                 android:id="@+id/ivCategoryIcon"
                 android:layout_width="64dp"
@@ -81,7 +78,6 @@
                 android:layout_marginTop="4dp"
                 android:textColor="@color/grey_500" />
 
-            <!-- Thẻ thông tin: loại, ví, ngày, ghi chú -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -168,7 +164,6 @@
                     android:layout_marginTop="4dp" />
             </LinearLayout>
 
-            <!-- Ảnh hoá đơn, bấm để xem phóng to -->
             <TextView
                 android:id="@+id/tvReceiptLabel"
                 style="@style/Text.Small.Medium"
@@ -190,7 +185,6 @@
         </LinearLayout>
     </ScrollView>
 
-    <!-- Nút xoá ở dưới -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

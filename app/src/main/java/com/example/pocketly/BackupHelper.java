@@ -17,11 +17,7 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Sao lưu và khôi phục toàn bộ dữ liệu người dùng lên Firebase Firestore theo email (H6).
- */
 public class BackupHelper {
-
     private static final String COLLECTION_BACKUPS = "backups";
     private static final ExecutorService IO = Executors.newSingleThreadExecutor();
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
@@ -146,9 +142,6 @@ public class BackupHelper {
                 .addOnFailureListener(e -> callback.onError(e.getMessage()));
     }
 
-    /**
-     * Khôi phục toàn bộ bảng trong 1 transaction và ánh xạ lại wallet_id, category_id mới.
-     */
     private void applyRestore(int userId, DocumentSnapshot doc) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         List<Map<String, Object>> wallets = asMapList(doc.get("wallets"));

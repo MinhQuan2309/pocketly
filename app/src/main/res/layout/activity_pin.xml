@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn nhập mã PIN 4 số (Q7): dùng để đặt mã, đổi mã, tắt khoá và mở khoá app -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -44,7 +43,6 @@
         android:text="@string/pin_hint"
         android:textColor="@color/grey_500" />
 
-    <!-- 4 chấm hiển thị số chữ số đã nhập -->
     <LinearLayout
         android:id="@+id/layoutDots"
         android:layout_width="wrap_content"
@@ -86,10 +84,6 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!--
-        Bàn phím số. Mỗi phím có android:tag là chữ số của nó,
-        code Java đọc tag để biết người dùng bấm số nào.
-    -->
     <GridLayout
         android:id="@+id/gridKeypad"
         android:layout_width="wrap_content"
@@ -108,7 +102,6 @@
         <TextView style="@style/PinKey" android:tag="8" android:text="8" />
         <TextView style="@style/PinKey" android:tag="9" android:text="9" />
 
-        <!-- Ô trống để số 0 nằm giữa -->
         <Space
             android:layout_width="72dp"
             android:layout_height="72dp"

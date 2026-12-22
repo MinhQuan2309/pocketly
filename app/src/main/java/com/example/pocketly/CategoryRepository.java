@@ -8,11 +8,7 @@ import android.graphics.Color;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Truy vấn bảng categories (H2). Các màn Giao dịch (T1, T5) và Thống kê (P2) gọi trực tiếp lớp này.
- */
 public class CategoryRepository {
-
     public static final String[] ICON_NAMES = {
             "ic_cat_food",
             "ic_cat_transport",
@@ -45,9 +41,6 @@ public class CategoryRepository {
         this.context = context.getApplicationContext();
     }
 
-    /**
-     * Lấy userId đang đăng nhập; khi chưa có Q5 (userId = -1) dùng tạm user 1 và tạo sẵn dữ liệu mẫu để test.
-     */
     public static int resolveUserId(Context context) {
         int userId = Session.getUserId(context);
         if (userId != -1) {
@@ -175,9 +168,6 @@ public class CategoryRepository {
         }
     }
 
-    /**
-     * Không cho xoá nếu danh mục đã gắn với giao dịch để tránh mất dữ liệu lịch sử/biểu đồ.
-     */
     public boolean delete(int categoryId, int userId) {
         if (isUsed(categoryId, userId)) {
             return false;

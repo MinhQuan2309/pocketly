@@ -10,12 +10,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Truy vấn SQLite phục vụ màn hình Trang chủ (P1, Phúc phụ trách).
- * Chỉ đọc/ghi qua DatabaseHelper.open(context), không chỉnh sửa DatabaseHelper của Hải.
- */
 public class HomeRepository {
-
     public static final String TYPE_INCOME = "income";
     public static final String TYPE_EXPENSE = "expense";
 
@@ -83,9 +78,6 @@ public class HomeRepository {
         this.context = context.getApplicationContext();
     }
 
-    /**
-     * Lấy danh sách ví cùng số dư hiện tại của từng ví (đồng bộ luôn với chuyển tiền giữa ví).
-     */
     public List<WalletSummary> getWalletsWithBalance(int userId) {
         List<Wallet> wallets = new WalletRepository(context).getAll(userId);
         List<WalletSummary> list = new ArrayList<>();
@@ -95,7 +87,6 @@ public class HomeRepository {
         return list;
     }
 
-    /** Tính tổng số dư từ danh sách ví đã truy vấn. */
     public long sumWalletBalances(List<WalletSummary> wallets) {
         long total = 0L;
         for (WalletSummary w : wallets) {
@@ -104,9 +95,6 @@ public class HomeRepository {
         return total;
     }
 
-    /**
-     * Lấy tổng thu và tổng chi của user trong một tháng (định dạng yearMonth: "yyyy-MM").
-     */
     public MonthlySummary getMonthlySummary(int userId, String yearMonth) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         String sql = "SELECT "
@@ -122,9 +110,6 @@ public class HomeRepository {
         return new MonthlySummary(0L, 0L);
     }
 
-    /**
-     * Lấy N giao dịch gần nhất (mặc định Trang chủ lấy 5 giao dịch).
-     */
     public List<RecentTransaction> getRecentTransactions(int userId, int limit) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         List<RecentTransaction> list = new ArrayList<>();
@@ -155,21 +140,16 @@ public class HomeRepository {
         return list;
     }
 
-    /** Trả về tháng hiện tại dạng "yyyy-MM". */
     public static String currentYearMonth() {
         return new SimpleDateFormat("yyyy-MM", Locale.US).format(Calendar.getInstance().getTime());
     }
 
-    /** Trả về nhãn hiển thị dạng "Tháng MM/yyyy". */
     public static String currentMonthLabel() {
         Calendar cal = Calendar.getInstance();
         return String.format(Locale.US, "Tháng %02d/%d",
                 cal.get(Calendar.MONTH) + 1, cal.get(Calendar.YEAR));
     }
 
-    /**
-     * Chuyển chuỗi ngày "yyyy-MM-dd" sang "Hôm nay", "Hôm qua" hoặc "dd/MM/yyyy".
-     */
     public static String formatDateLabel(String isoDate) {
         if (isoDate == null || isoDate.length() < 10) return "";
         SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM-dd", Locale.US);

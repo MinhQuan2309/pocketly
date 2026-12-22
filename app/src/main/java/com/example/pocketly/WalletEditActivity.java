@@ -21,9 +21,7 @@ import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Thêm hoặc sửa ví (H3). Nhận wallet_id qua Intent (-1 là thêm mới). */
 public class WalletEditActivity extends AppCompatActivity {
-
     private WalletRepository repository;
     private int userId;
     private int walletId = -1;

@@ -10,11 +10,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Truy vấn bảng budgets và tính số tiền đã chi trong tháng từ transactions (H4).
- */
 public class BudgetRepository {
-
     public static final int PERIOD_DAY = 0;
     public static final int PERIOD_MONTH = 1;
     public static final int PERIOD_YEAR = 2;
@@ -81,7 +77,6 @@ public class BudgetRepository {
         return shiftMonth(key, delta);
     }
 
-    /** Đổi "2026-12-20" -> "Ngày 20/12/2026", "2026-12" -> "Tháng 12/2026", "2026" -> "Năm 2026". */
     public static String formatPeriodLabel(String key) {
         if (key == null || key.length() < 4) return "";
         if (key.length() >= 10) {
@@ -103,7 +98,6 @@ public class BudgetRepository {
         return new SimpleDateFormat("yyyy-MM", Locale.US).format(cal.getTime());
     }
 
-    /** Đổi "2026-12" thành "Tháng 12/2026". */
     public static String formatMonthLabel(String month) {
         if (month == null || month.length() < 7) return "";
         int m = Integer.parseInt(month.substring(5, 7));
@@ -159,9 +153,6 @@ public class BudgetRepository {
         );
     }
 
-    /**
-     * Cập nhật hạn mức và đồng bộ lại cờ cảnh báo nếu hạn mức mới cao hơn mức đã chi.
-     */
     public void update(int id, int userId, int categoryId, String month, long limitAmount) {
         Budget current = getById(id, userId);
         long spent = getSpent(userId, categoryId, month);

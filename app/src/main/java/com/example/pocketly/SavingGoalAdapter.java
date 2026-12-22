@@ -18,9 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Adapter danh sách mục tiêu tiết kiệm (P5). */
 public class SavingGoalAdapter extends RecyclerView.Adapter<SavingGoalAdapter.ViewHolder> {
-
     public interface Listener {
         void onDeposit(SavingGoal goal);
         void onEdit(SavingGoal goal);

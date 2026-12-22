@@ -27,9 +27,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/** Chuyển tiền nội bộ giữa các ví mà không làm lệch tổng Thu/Chi tháng (nâng cấp H3). */
 public class WalletTransferActivity extends AppCompatActivity {
-
     private WalletRepository repository;
     private WalletTransferAdapter adapter;
     private int userId;

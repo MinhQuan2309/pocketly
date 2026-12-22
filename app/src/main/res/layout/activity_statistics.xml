@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn hình Thống kê chi tiết (Ngày / Tháng / Năm, chỉ số tài chính & 3 biểu đồ). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -46,7 +45,6 @@
             android:orientation="vertical"
             android:paddingHorizontal="20dp">
 
-            <!-- Bộ chuyển mốc thời gian (chạm vào để mở lịch Năm -> Tháng -> Ngày) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Pocketly.Card.Outlined"
                 android:layout_width="match_parent"
@@ -107,7 +105,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Bảng so sánh 2 tháng dạng 2 cột thẳng hàng (Tháng trước bên trái | Tháng đang xem bên phải) -->
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Pocketly.Card.Outlined"
                 android:layout_width="match_parent"
@@ -119,7 +116,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Hàng tiêu đề 2 tháng (cả 2 đều bấm chọn đổi tháng được) -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
@@ -158,13 +154,11 @@
                         android:layout_height="1dp"
                         android:background="@drawable/divider" />
 
-                    <!-- Nội dung 2 cột song song: Thu, Chi, Tiết kiệm (%), Số giao dịch -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
 
-                        <!-- CỘT TRÁI: THÁNG ĐỐI CHIẾU -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -243,7 +237,6 @@
                             android:layout_height="match_parent"
                             android:background="@drawable/divider" />
 
-                        <!-- CỘT PHẢI: THÁNG ĐANG XEM (KÈM % SO VỚI CỘT TRÁI) -->
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
@@ -362,7 +355,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Chọn kiểu biểu đồ cho kỳ Ngày / Tháng / Năm đang chọn trên lịch -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -399,7 +391,6 @@
                 </com.google.android.material.chip.ChipGroup>
             </HorizontalScrollView>
 
-            <!-- Lọc Chi tiêu / Thu nhập (hiện khi xem biểu đồ Tròn hoặc Cột ngang) -->
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupPieType"
                 android:layout_width="match_parent"
@@ -423,7 +414,6 @@
                     android:text="@string/stat_income" />
             </com.google.android.material.chip.ChipGroup>
 
-            <!-- 3 biểu đồ luôn hiển thị cùng lúc: Ngày -> Tháng -> Năm theo mốc trên lịch -->
             <include
                 android:id="@+id/cardChartDay"
                 layout="@layout/view_stat_chart_card" />
@@ -436,7 +426,6 @@
                 android:id="@+id/cardChartYear"
                 layout="@layout/view_stat_chart_card" />
 
-            <!-- Thẻ xếp hạng Top chi tiêu theo danh mục (Tháng / Năm) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

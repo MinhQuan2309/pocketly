@@ -15,9 +15,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.Locale;
 
-/** Cá nhân và cài đặt (Q6, Quân phụ trách): thông tin tài khoản, đổi ảnh đại diện, mở Cài đặt, đổi mật khẩu, đăng xuất. */
 public class ProfileActivity extends AppCompatActivity {
-
     private int userId;
     private TextView tvAvatar;
     private ImageView ivAvatar;
@@ -49,7 +47,6 @@ public class ProfileActivity extends AppCompatActivity {
         tvName.setText(username);
         tvEmail.setText(Session.getEmail(this));
         if (!username.isEmpty()) {
-            // Chữ cái đầu của tên làm ảnh đại diện mặc định
             tvAvatar.setText(username.substring(0, 1).toUpperCase(Locale.getDefault()));
         }
         AvatarHelper.loadInto(this, userId, ivAvatar, tvAvatar);
@@ -112,7 +109,6 @@ public class ProfileActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** Xoá Session rồi về màn Đăng nhập, đóng hết các màn đang mở. */
     private void logout() {
         Session.logout(this);
         Intent intent = new Intent(this, LoginActivity.class);

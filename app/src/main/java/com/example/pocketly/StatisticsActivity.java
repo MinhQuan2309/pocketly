@@ -44,9 +44,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
 
-/** Thống kê chi tiết: lịch tra cứu ở trên, dưới luôn hiện 3 biểu đồ Ngày / Tháng / Năm theo kiểu đang chọn. */
 public class StatisticsActivity extends AppCompatActivity {
-
     private static final String STATE_YEAR = "state_year";
     private static final String STATE_MONTH = "state_month";
     private static final String STATE_DAY = "state_day";
@@ -90,8 +88,8 @@ public class StatisticsActivity extends AppCompatActivity {
     private TextView tvTopExpenseEmpty;
 
     private int selectedYear;
-    private int selectedMonth; // 1..12
-    private int selectedDay;   // 1..31
+    private int selectedMonth;
+    private int selectedDay;
     private int compareYear;
     private int compareMonth;
     private boolean customCompareMonth = false;
@@ -499,7 +497,6 @@ public class StatisticsActivity extends AppCompatActivity {
         StatisticsRepository.PeriodInsights right = repository.getPeriodInsights(
                 userId, StatisticsRepository.PERIOD_MONTH, selectedYear, selectedMonth, 1);
 
-        // Cột trái: Tháng đối chiếu (mặc định là tháng trước)
         tvLeftIncome.setText(Money.formatSigned(left.income));
         tvLeftExpense.setText(left.expense > 0 ? Money.formatSigned(-left.expense) : Money.format(0L));
         long leftSaved = left.income - left.expense;
@@ -509,7 +506,6 @@ public class StatisticsActivity extends AppCompatActivity {
         tvLeftSavedRate.setText(formatSavingRate(left.income, leftSaved));
         tvLeftTxCount.setText(getString(R.string.stat_tx_total_format, left.totalTxCount()));
 
-        // Cột phải: Tháng đang chọn trên lịch + % tăng/giảm so với cột trái
         tvStatIncome.setText(Money.formatSigned(right.income));
         tvStatExpense.setText(right.expense > 0 ? Money.formatSigned(-right.expense) : Money.format(0L));
         long rightSaved = right.income - right.expense;
@@ -567,7 +563,6 @@ public class StatisticsActivity extends AppCompatActivity {
                 userId, mode, selectedYear, selectedMonth, selectedDay, pieType);
         card.lastSlices = slices;
 
-        // Thống kê Ngày chỉ vẽ đúng dữ liệu của ngày đó theo từng danh mục; không có thì báo trống.
         if (selectedChartType == CHART_PIE || selectedChartType == CHART_HBAR
                 || mode == StatisticsRepository.PERIOD_DAY) {
             if (slices.isEmpty()) {
@@ -615,7 +610,6 @@ public class StatisticsActivity extends AppCompatActivity {
         }
     }
 
-    /** Liệt kê đủ mọi danh mục (chấm màu, tên, %, số tiền) ngay trong từng card biểu đồ. */
     private void bindCategoryLegend(ChartCardHolder card, List<StatisticsRepository.CategorySlice> slices) {
         card.layoutCategoryLegend.removeAllViews();
         card.layoutCategoryLegend.setVisibility(View.VISIBLE);

@@ -10,9 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Màn Đăng ký (Q5): tạo tài khoản trong bảng users, xong thì đăng nhập luôn. */
 public class RegisterActivity extends AppCompatActivity {
-
     static final int MIN_PASSWORD_LENGTH = 6;
 
     private TextInputLayout layoutUsername;
@@ -49,7 +47,6 @@ public class RegisterActivity extends AppCompatActivity {
         Button btnRegister = findViewById(R.id.btnRegister);
         btnRegister.setOnClickListener(v -> attemptRegister());
 
-        // Màn Đăng nhập nằm ngay dưới trong ngăn xếp, chỉ cần đóng màn này
         Button btnGoLogin = findViewById(R.id.btnGoLogin);
         btnGoLogin.setOnClickListener(v -> finish());
     }
@@ -57,7 +54,6 @@ public class RegisterActivity extends AppCompatActivity {
     private void attemptRegister() {
         String username = LoginActivity.textOf(edtUsername);
         String email = LoginActivity.textOf(edtEmail);
-        // Mật khẩu không trim: dấu cách cũng là ký tự của mật khẩu
         String password = edtPassword.getText() == null ? "" : edtPassword.getText().toString();
         String confirm = edtConfirm.getText() == null ? "" : edtConfirm.getText().toString();
 

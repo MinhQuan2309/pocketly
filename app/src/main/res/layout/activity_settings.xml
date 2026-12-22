@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn Cài đặt (Q6, Quân phụ trách): khoá ứng dụng (Q7) và nhắc nhập chi tiêu (Q8) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,7 +7,6 @@
     android:fitsSystemWindows="true"
     android:orientation="vertical">
 
-    <!-- Thanh tiêu đề: nút quay lại + tên màn hình -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="56dp"
@@ -43,7 +41,6 @@
             android:orientation="vertical"
             android:padding="20dp">
 
-            <!-- ================= GIAO DIỆN ================= -->
             <TextView
                 style="@style/Text.Small.Medium"
                 android:layout_width="wrap_content"
@@ -57,7 +54,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp">
 
-                <!-- Chọn chế độ Sáng / Tối / Theo hệ thống -->
                 <LinearLayout
                     android:id="@+id/rowTheme"
                     android:layout_width="match_parent"
@@ -102,7 +98,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ================= BẢO MẬT ================= -->
             <TextView
                 style="@style/Text.Small.Medium"
                 android:layout_width="wrap_content"
@@ -120,7 +115,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Bật/tắt khoá ứng dụng -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -165,7 +159,6 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
 
-                    <!-- Đổi mã PIN: chỉ hiện khi đã bật khoá -->
                     <LinearLayout
                         android:id="@+id/rowChangePin"
                         android:layout_width="match_parent"
@@ -195,7 +188,6 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ================= NHẮC NHỞ ================= -->
             <TextView
                 style="@style/Text.Small.Medium"
                 android:layout_width="wrap_content"
@@ -214,7 +206,6 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical">
 
-                    <!-- Bật/tắt nhắc nhở -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -259,7 +250,6 @@
                             android:layout_height="wrap_content" />
                     </LinearLayout>
 
-                    <!-- Chọn giờ nhắc -->
                     <LinearLayout
                         android:id="@+id/rowReminderTime"
                         android:layout_width="match_parent"

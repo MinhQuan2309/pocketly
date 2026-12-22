@@ -7,12 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Truy vấn bảng wallets, wallet_transfers và tính số dư động (H3).
- * Số dư ví = initial_balance + tổng thu - tổng chi + nhận chuyển khoản - chuyển đi.
- */
 public class WalletRepository {
-
     private static final String BALANCE_EXPR =
             "w.initial_balance "
                     + "+ COALESCE((SELECT SUM(CASE WHEN t.type = 'income' THEN t.amount "
@@ -51,7 +46,6 @@ public class WalletRepository {
         return R.string.wallet_type_cash;
     }
 
-    /** Tính số dư hiện tại của một ví cho cả nhóm gọi. */
     public long getBalance(int walletId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         String sql = "SELECT " + BALANCE_EXPR + " FROM wallets w WHERE w.id = ?";
@@ -68,7 +62,6 @@ public class WalletRepository {
         }
     }
 
-    /** Tính tổng số dư tất cả ví của người dùng (chuyển tiền nội bộ triệt tiêu nhau). */
     public long getTotalBalance(int userId) {
         SQLiteDatabase db = DatabaseHelper.open(context);
         String sql = "SELECT COALESCE((SELECT SUM(initial_balance) FROM wallets WHERE user_id = ?), 0) "
@@ -180,8 +173,6 @@ public class WalletRepository {
         );
         return true;
     }
-
-    // ---------- Chuyển tiền giữa các ví ----------
 
     public void insertTransfer(int userId, int fromWalletId, int toWalletId,
                                long amount, String date, String note) {

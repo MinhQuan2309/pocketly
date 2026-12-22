@@ -17,9 +17,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Calendar;
 
-/** Màn hình xuất báo cáo thu chi theo tháng ra PDF và CSV, mở & chia sẻ qua Intent (P6). */
 public class ReportActivity extends AppCompatActivity {
-
     private static final String STATE_YEAR = "state_year";
     private static final String STATE_MONTH = "state_month";
 
@@ -33,7 +31,7 @@ public class ReportActivity extends AppCompatActivity {
     private TextView tvExportFileName;
 
     private int selectedYear;
-    private int selectedMonth; // 1..12
+    private int selectedMonth;
 
     private ReportExporter.MonthlyReport currentReport;
     private File lastExportedFile;

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Một lịch định kỳ trong danh sách (T6 - Thiện) -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     style="@style/Widget.Pocketly.Card.Outlined"
     android:layout_width="match_parent"
@@ -22,7 +21,6 @@
             android:importantForAccessibility="no"
             android:padding="10dp" />
 
-        <!-- Tên + "Ngày 5 hằng tháng · Ví" + kỳ tiếp theo -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
