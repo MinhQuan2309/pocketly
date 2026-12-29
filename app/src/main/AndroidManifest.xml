@@ -84,6 +84,7 @@
         </provider>
 
         <activity android:name=".BudgetActivity" />
+        <activity android:name=".PlanActivity" />
         <activity
             android:name=".BudgetEditActivity"
             android:windowSoftInputMode="adjustResize" />

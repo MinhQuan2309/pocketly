@@ -101,6 +101,8 @@ public class BackupHelper {
                 data.put("recurring", exportRecurring(db, userId));
                 data.put("saving_goals", exportSavingGoals(db, userId));
                 data.put("wallet_transfers", exportWalletTransfers(db, userId));
+                data.put("plan_expenses", exportPlanExpenses(db, userId));
+                data.put("plan_budgets", exportPlanBudgets(db, userId));
 
                 FirebaseFirestore.getInstance()
                         .collection(COLLECTION_BACKUPS)
@@ -264,6 +266,11 @@ public class BackupHelper {
                 db.insert("wallet_transfers", null, cv);
             }
 
+            if (doc.contains("plan_expenses")) {
+                restorePlan(db, userId, asMapList(doc.get("plan_expenses")),
+                        asMapList(doc.get("plan_budgets")));
+            }
+
             if (walletIdMap.isEmpty() || categoryIdMap.isEmpty()) {
                 DatabaseHelper.seedDefaultData(db, userId);
             }
@@ -271,6 +278,59 @@ public class BackupHelper {
         } finally {
             db.endTransaction();
         }
+    }
+
+    private void restorePlan(SQLiteDatabase db, int userId, List<Map<String, Object>> expenses,
+                             List<Map<String, Object>> budgets) {
+        Object[] uidArg = {userId};
+        db.execSQL("DELETE FROM plan_expenses WHERE user_id = ?", uidArg);
+        db.execSQL("DELETE FROM plan_budgets WHERE user_id = ?", uidArg);
+        for (Map<String, Object> row : expenses) {
+            ContentValues cv = new ContentValues();
+            cv.put("user_id", userId);
+            cv.put("date", asString(row.get("date"), ""));
+            cv.put("name", asString(row.get("name"), ""));
+            cv.put("amount", asLong(row.get("amount")));
+            db.insert("plan_expenses", null, cv);
+        }
+        for (Map<String, Object> row : budgets) {
+            ContentValues cv = new ContentValues();
+            cv.put("user_id", userId);
+            cv.put("month", asString(row.get("month"), ""));
+            cv.put("limit_amount", asLong(row.get("limit_amount")));
+            db.insert("plan_budgets", null, cv);
+        }
+    }
+
+    private List<Map<String, Object>> exportPlanExpenses(SQLiteDatabase db, int userId) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        try (Cursor c = db.rawQuery(
+                "SELECT date, name, amount FROM plan_expenses WHERE user_id = ?",
+                new String[]{String.valueOf(userId)})) {
+            while (c.moveToNext()) {
+                Map<String, Object> m = new HashMap<>();
+                m.put("date", c.getString(0));
+                m.put("name", c.getString(1));
+                m.put("amount", c.getLong(2));
+                list.add(m);
+            }
+        }
+        return list;
+    }
+
+    private List<Map<String, Object>> exportPlanBudgets(SQLiteDatabase db, int userId) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        try (Cursor c = db.rawQuery(
+                "SELECT month, limit_amount FROM plan_budgets WHERE user_id = ?",
+                new String[]{String.valueOf(userId)})) {
+            while (c.moveToNext()) {
+                Map<String, Object> m = new HashMap<>();
+                m.put("month", c.getString(0));
+                m.put("limit_amount", c.getLong(1));
+                list.add(m);
+            }
+        }
+        return list;
     }
 
     private List<Map<String, Object>> exportWallets(SQLiteDatabase db, int userId) {

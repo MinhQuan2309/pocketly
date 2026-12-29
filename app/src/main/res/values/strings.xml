@@ -451,4 +451,42 @@
     <string name="profile_avatar_saved">Đã cập nhật ảnh đại diện</string>
     <string name="profile_avatar_removed">Đã xoá ảnh đại diện</string>
     <string name="profile_avatar_error">Không đọc được ảnh đã chọn</string>
+
+    <string name="plan_title">Kế hoạch tháng sau</string>
+    <string name="plan_calendar_hint">Chạm vào một ngày để thêm hoặc xoá khoản chi phát sinh</string>
+    <string name="plan_limit_title">Ngân sách</string>
+    <string name="plan_limit_title_format">Ngân sách %1$s</string>
+    <string name="plan_limit_hint">Ngân sách cả tháng</string>
+    <string name="plan_over_format">Đã vượt %1$s</string>
+    <string name="plan_total_format">Dự kiến chi %1$s (%2$d%%)</string>
+    <string name="plan_section_budget">Chi tiêu trong tháng</string>
+    <string name="plan_section_extra">Chi tiêu phát sinh</string>
+    <string name="plan_manage">Quản lý</string>
+    <string name="plan_add">Thêm</string>
+    <string name="plan_update">Cập nhật</string>
+    <string name="plan_close">Đóng</string>
+    <string name="plan_recurring_empty">Chưa có khoản chi định kỳ nào</string>
+    <string name="plan_budget_empty">Chưa đặt hạn mức danh mục cho tháng này</string>
+    <string name="plan_copy_budget_format">Lấy theo ngân sách %1$s</string>
+    <string name="plan_copied_format">Đã lấy %1$d danh mục</string>
+    <string name="plan_extra_empty">Chưa có khoản phát sinh nào</string>
+    <string name="plan_day_empty">Ngày này chưa có khoản phát sinh nào</string>
+    <string name="plan_day_total_format">Tổng: %1$s</string>
+    <string name="plan_tap_to_edit">Chạm để sửa</string>
+    <string name="plan_form_add">Thêm khoản phát sinh</string>
+    <string name="plan_form_edit">Sửa khoản phát sinh</string>
+    <string name="plan_name_hint">Tên khoản chi</string>
+    <string name="plan_error_name">Vui lòng nhập tên khoản chi</string>
+    <string name="plan_error_amount">Số tiền phải lớn hơn 0</string>
+    <string name="plan_delete_confirm">Xoá khoản "%1$s"?</string>
+    <string name="plan_sample_name">Đi ăn cưới</string>
+    <string-array name="plan_weekdays">
+        <item>Chủ nhật</item>
+        <item>Thứ hai</item>
+        <item>Thứ ba</item>
+        <item>Thứ tư</item>
+        <item>Thứ năm</item>
+        <item>Thứ sáu</item>
+        <item>Thứ bảy</item>
+    </string-array>
 </resources>

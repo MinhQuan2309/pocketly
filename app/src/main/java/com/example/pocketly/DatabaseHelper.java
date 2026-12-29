@@ -7,7 +7,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String DB_NAME = "pocketly.db";
-    public static final int DB_VERSION = 2;
+    public static final int DB_VERSION = 3;
 
     private static DatabaseHelper instance;
 
@@ -106,6 +106,19 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + "amount INTEGER NOT NULL, "
                 + "date TEXT NOT NULL, "
                 + "note TEXT)");
+
+        db.execSQL("CREATE TABLE IF NOT EXISTS plan_expenses ("
+                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + "user_id INTEGER NOT NULL, "
+                + "date TEXT NOT NULL, "
+                + "name TEXT NOT NULL, "
+                + "amount INTEGER NOT NULL)");
+
+        db.execSQL("CREATE TABLE IF NOT EXISTS plan_budgets ("
+                + "user_id INTEGER NOT NULL, "
+                + "month TEXT NOT NULL, "
+                + "limit_amount INTEGER NOT NULL, "
+                + "PRIMARY KEY(user_id, month))");
     }
 
     public static void seedDefaultData(Context context, int userId) {
